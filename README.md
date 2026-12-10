@@ -7,29 +7,29 @@
 > [!IMPORTANT]
 > **🔒 Privacy Policy & Zero-Data Guarantee:**
 > SholatYuk collects **zero personal data, zero cookies, zero analytics, and zero tracking**.
+>
 > * **Local-Only Storage:** Your city, coordinates, theme, language, and volume preferences are saved strictly inside your browser's local storage (`chrome.storage.local`) and never leave your device.
-> * **Location Privacy:** GPS coordinates are only accessed when you explicitly click **Detect GPS Location** (*Deteksi Lokasi GPS*) to compute astronomical prayer times locally on your device. If online, only rounded coordinates are sent to OpenStreetMap Nominatim to display your city name—no user identifiers or history are ever stored or transmitted.
+> * **Location Privacy:** GPS coordinates are only accessed when you explicitly click **Detect GPS Location** to compute astronomical prayer times locally on your device. If online, only rounded coordinates are sent to OpenStreetMap Nominatim to display your city name—no user identifiers or history are ever stored or transmitted.
 > * **No Backend or Accounts:** There are no user accounts, no cloud databases, and no third-party ad networks.
+
+## 🖼️ Interface Preview
+
+| Schedule & Control Popup | Twin Split-Card Prayer Overlay |
+| :---: | :---: |
+| <img src="images/popup_preview.png" alt="SholatYuk Popup Preview" width="260" /> | <img src="images/overlay_preview.png" alt="SholatYuk Overlay Preview" width="520" /> |
 
 ## ✨ Key Features
 
 * **Offline Astronomical Prayer Calculation:** Built-in `PrayTime.js` engine supporting **Kemenag RI** standards alongside one-click GPS coordinate, city name, and timezone detection.
-
 * **Warm Mushaf Aesthetic & Adaptive Theme:** Crafted with a soothing *Warm Parchment & Emerald-Gold* palette (`#FAF7F0` & `#1E6B52`) and an eye-friendly *Midnight Emerald-Slate* dark mode.
-
 * **10-Minute Pre-Adhan Gentle Nudge:** Non-intrusive corner notification banner reminding you to wrap up tasks and prepare for Wudu before the prayer time enters.
-
 * **Twin Split-Card Full-Screen Prayer Overlay:**
-  * Displays a symmetrical **two-card layout**: a framed local prayer visual (`subuh`, `zuhur`, `ashar`, `maghrib`, `isya`) on the left paired with an identical-height reminder card on the right.
+  * Displays a symmetrical **two-card layout** (`32px` center gap): a framed local prayer visual (`subuh`, `zuhur`, `ashar`, `maghrib`, `isya`) on the left paired with an identical-height reminder card on the right.
   * Automatically plays a soothing Adhan (`50%` default volume) with built-in mute/unmute, volume slider, and a Web Audio chime fallback.
   * Includes a **7-minute circular SVG countdown timer** that automatically closes the overlay and resumes work when finished.
-
 * **Smart Media Auto-Pause:** Automatically pauses playing `<video>` and `<audio>` elements (such as YouTube or Spotify Web) when the prayer overlay triggers, and resumes playback once dismissed.
-
 * **Smart Meeting Guard:** Automatically detects active video calls on **Google Meet**, **Zoom**, and **Microsoft Teams**, downgrading the full-screen lock into a quiet corner banner so live meetings are never interrupted.
-
 * **Bilingual Support (ID / EN):** Instant language toggle with crisp SVG flag icons (Indonesian & British flags) translating all schedules, overlays, and About sections.
-
 * **Sister Islamic Apps Directory:** Quick access inside the **About** tab to companion tools: [Digital Al-Qur'an](https://quran.sigit.co.uk), [Asmaul Husna](https://asmaulhusna.sigit.co.uk), and [Qadha Tracker](https://qadha.sigit.co.uk).
 
 ## 🚀 How to Install
@@ -39,30 +39,23 @@
 1. **Download the Extension:**
    * Click the green **Code** button on GitHub and select **Download ZIP** (or clone via `git clone https://github.com/vvarl0cks/sholatyuk.git`).
    * Extract the downloaded `.zip` file to a permanent folder on your computer (e.g., `Documents/sholatyuk`). *Do not delete this folder after installing.*
-
 2. **Open the Extensions Page:**
    * **Google Chrome:** Navigate to `chrome://extensions`
    * **Opera / Opera GX:** Navigate to `opera://extensions`
    * **Microsoft Edge:** Navigate to `edge://extensions`
    * **Brave:** Navigate to `brave://extensions`
-
 3. **Enable Developer Mode:**
    * Toggle **Developer mode** ON (located in the top-right corner of the extensions page).
-
 4. **Load the Extension:**
    * Click **Load unpacked** and select the extracted `sholatyuk` folder (the folder containing `manifest.json`).
-
 5. **Pin to Toolbar:**
    * Click the **Extensions (puzzle piece)** icon in your browser's top toolbar and click the **Pin** icon next to **SholatYuk** for easy one-click access.
 
 ### Option B: Install on Mozilla Firefox
 
 1. Download and extract the `sholatyuk` folder to your computer.
-
 2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
-
 3. Click **Load Temporary Add-on...**
-
 4. Open the `sholatyuk` folder and select the `manifest.json` file.
 
 ## 📖 How to Use
@@ -70,51 +63,41 @@
 ### 1. Set Your Location
 
 * Click the **SholatYuk** icon in your browser toolbar to open the schedule popup.
-
-* Click **📍 Detect GPS Location** (*Deteksi Lokasi GPS*) and allow location access when prompted. SholatYuk will automatically detect your city name, timezone, and accurate local prayer times.
+* Click **📍 Detect GPS Location** and allow location access when prompted. SholatYuk will automatically detect your city name, timezone, and accurate local prayer times.
 
 ### 2. Customize Language, Theme & Visuals
 
 * **Language Toggle (Flag Icon):** Switch seamlessly between **Bahasa Indonesia (ID)** and **English (EN)**.
-
 * **Theme Toggle (`🌓`):** Switch between the warm parchment light mode and midnight emerald dark mode.
-
 * **About (`i`):** View extension details, feature highlights, sister Islamic apps, and project credits.
-
 * **Custom Prayer Posters:** Place `.jpg` (or `.png`) images named `subuh`, `zuhur`, `ashar`, `maghrib`, and `isya` inside the `images/` folder to display tailored reminder posters alongside each prayer overlay.
 
 ### 3. Preview Reminders Anytime
 
 * Open any regular website tab (e.g., Google, YouTube, or an article—*browser internal `chrome://` or `opera://` pages restrict extension overlays*).
-
 * Open the **SholatYuk** popup and click:
-  * **10m Banner / Banner 10m:** Previews the corner notification that appears 10 minutes before prayer time.
-  * **Prayer Screen / Layar Salat:** Previews the twin split-card prayer overlay with the prayer poster, 50% Adhan audio, and 7-minute auto-close timer.
+  * **10m Banner:** Previews the corner notification that appears 10 minutes before prayer time.
+  * **Prayer Screen:** Previews the twin split-card prayer overlay with the prayer poster, 50% Adhan audio, and 7-minute auto-close timer.
 
 ### 4. Daily Workflow When Prayer Time Arrives
 
 1. **10 Minutes Before Prayer:** A gentle corner banner notifies you to wrap up your work and prepare for Wudu.
-
 2. **At Exact Prayer Time:**
    * Any playing video or audio automatically pauses.
    * The twin split-card prayer overlay appears with the corresponding prayer poster on the left, soft Adhan (`50%` volume—adjustable via the built-in slider), and a **07:00 circular countdown timer** on the right.
    * *Note:* If you are in an active **Google Meet**, **Zoom**, or **Microsoft Teams** call, SholatYuk automatically switches to a non-intrusive corner banner instead of locking your screen.
-
 3. **Confirming Prayer:**
-   * Click **I Have Prayed** (*Alhamdulillah, Sudah Salat*) to dismiss the overlay immediately and resume your paused media.
-   * Click **Snooze 5 Mins** (*Tunda 5 Menit*) if you need five extra minutes before starting prayer, or leave the overlay unattended—it will automatically close and resume your media once the 7-minute timer finishes.
+   * Click **I Have Prayed** to dismiss the overlay immediately and resume your paused media.
+   * Click **Snooze 5 Mins** if you need five extra minutes before starting prayer, or leave the overlay unattended—it will automatically close and resume your media once the 7-minute timer finishes.
 
 ## 🛠️ Tech Stack & Project Structure
 
 * **Manifest Version:** Manifest V3 (Cross-browser compatible with Chromium & Gecko/Firefox)
-
 * **Core Languages:** Vanilla HTML5, CSS3, and ES6+ JavaScript (Zero framework overhead)
-
 * **Background Scheduling:** `chrome.alarms` & `chrome.scripting` with dynamic tab injection fallback
-
 * **Local Persistence:** `chrome.storage.local` (100% private, zero cookies, zero external database)
 
-```
+```text
 sholatyuk/
 ├── manifest.json       # Cross-browser Manifest V3 configuration & permissions
 ├── background.js       # Service worker for 1-minute schedule checks, alarms & snooze
@@ -124,7 +107,7 @@ sholatyuk/
 ├── popup.html          # Extension popup UI (Schedule, About & Sister Apps views)
 ├── popup.css           # Emerald-Gold / Warm Parchment theme & water-bubble animations
 ├── popup.js            # Popup controller, GPS & city detection, bilingual i18n & preview
-├── images/             # Prayer-specific posters (subuh, zuhur, ashar, maghrib, isya)
+├── images/             # Prayer posters (subuh, zuhur, ashar, maghrib, isya) & UI previews
 └── icons/              # Extension icons (16x16, 48x48, 128x128)
 ```
 
@@ -139,13 +122,19 @@ SholatYuk is built on strict **Privacy-by-Design** principles:
    * Playing the Adhan audio stream (`cdn.aladhan.com`) during prayer time (falls back to a local offline Web Audio chime if offline).
    * Resolving your human-readable city name via OpenStreetMap Nominatim when you click **Detect GPS Location** (falls back to raw coordinates if offline).
 
+## 🔗 Sister Apps
+
+* 📖 **Digital Al-Qur’an:** [quran.sigit.co.uk](https://quran.sigit.co.uk) — Clean, distraction-free online Qur’an reader
+* ✨ **Asmaul Husna:** [asmaulhusna.sigit.co.uk](https://asmaulhusna.sigit.co.uk) — 99 Names of Allah ﷻ, offline & interactive
+* 🌙 **Qadha Tracker:** [qadha.sigit.co.uk](https://qadha.sigit.co.uk) — Simplify logging missed Ramadan fasts
+
 ## 📜 Changelog
 
-### `[v0.1.6]` — GPS City Detection, Sister Apps Directory & Privacy Policy
+### `[v0.1.6]` — GPS City Detection, Sister Apps Directory, Privacy Policy & UI Previews
 
-* **Added:** `"geolocation"` permission in `manifest.json` alongside reverse-geocoding city lookup and clear bilingual error messages when clicking **Detect GPS Location**.
-* **Added:** **Sister Apps / Aplikasi Terkait** section inside the **About** view featuring quick links to [quran.sigit.co.uk](https://quran.sigit.co.uk), [asmaulhusna.sigit.co.uk](https://asmaulhusna.sigit.co.uk), and [qadha.sigit.co.uk](https://qadha.sigit.co.uk).
-* **Added:** Explicit **Privacy Policy & Zero-Data Guarantee** notice in `README.md` confirming zero data collection, zero cookies, and on-device location storage.
+* **Added:** `"geolocation"` permission in `manifest.json` alongside reverse-geocoding city lookup (OpenStreetMap Nominatim) and clear bilingual error messages when clicking **Detect GPS Location**.
+* **Added:** **Sister Apps** section inside the **About** view featuring quick links to [quran.sigit.co.uk](https://quran.sigit.co.uk), [asmaulhusna.sigit.co.uk](https://asmaulhusna.sigit.co.uk), and [qadha.sigit.co.uk](https://qadha.sigit.co.uk).
+* **Added:** Explicit **Privacy Policy & Zero-Data Guarantee** notice and side-by-side UI preview screenshots (`images/popup_preview.png` & `images/overlay_preview.png`) in `README.md`.
 
 ### `[v0.1.5]` — Twin Split-Card Prayer Visuals, Streamlined Flow & 50% Adhan Default
 
