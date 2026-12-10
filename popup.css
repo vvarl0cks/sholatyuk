@@ -1,0 +1,433 @@
+:root {
+    --bg: #FAF7F0;
+    --surface: #F2ECE1;
+    --surface-hover: #EAE2D3;
+    --text: #1B2A24;
+    --muted: #5F6F68;
+    --accent: #1E6B52;
+    --accent-soft: rgba(30, 107, 82, 0.11);
+    --gold: #C59B43;
+    --border: #E2D9C8;
+}
+
+body.dark {
+    --bg: #101715;
+    --surface: #17221E;
+    --surface-hover: #1E2C27;
+    --text: #F2EFE9;
+    --muted: #93A59E;
+    --accent: #34A882;
+    --accent-soft: rgba(52, 168, 130, 0.14);
+    --gold: #D4AF61;
+    --border: #24352F;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 390px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 20px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+}
+
+.city {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.controls {
+    display: flex;
+    gap: 7px;
+}
+
+.icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 11px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover,
+.icon-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.streak-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.method-pill {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+.schedule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.schedule-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+}
+
+.schedule-item.next {
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    font-weight: 700;
+}
+
+.schedule-item.next span:last-child {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.secondary-btn {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.secondary-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.test-box {
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+}
+
+.test-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.test-row {
+    display: flex;
+    gap: 10px;
+}
+
+.mini-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.mini-btn:hover {
+    background: var(--surface-hover);
+}
+
+.mini-btn.primary {
+    background: var(--accent);
+    color: #FAF7F0;
+    border-color: var(--accent);
+}
+
+.mini-btn.primary:hover {
+    opacity: 0.92;
+}
+
+/* About View Card */
+.about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.about-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.about-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.version-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.about-desc {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.about-subtitle {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.about-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.about-features li {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+/* Sister / Related Apps */
+.sister-apps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sister-app-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.sister-app-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+.sister-app-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.sister-app-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.sister-app-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+}
+
+.sister-app-arrow {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+/* Footer Credit & Water Bubble GitHub Hover (Inside About) */
+.popup-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.bismillah-credit {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    letter-spacing: 0.01em;
+}
+
+.github-bubble-link {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    overflow: visible;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.github-bubble-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+.github-bubble-link .bubble {
+    position: absolute;
+    bottom: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), var(--accent));
+    border: 1px solid var(--accent);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.github-bubble-link .b1 {
+    width: 5px;
+    height: 5px;
+    left: 4px;
+}
+
+.github-bubble-link .b2 {
+    width: 7px;
+    height: 7px;
+    right: 3px;
+}
+
+.github-bubble-link .b3 {
+    width: 4px;
+    height: 4px;
+    left: 12px;
+}
+
+.github-bubble-link .b4 {
+    width: 6px;
+    height: 6px;
+    left: -2px;
+}
+
+.github-bubble-link:hover .b1 {
+    animation: syWaterBubble 1.3s ease-out infinite;
+}
+
+.github-bubble-link:hover .b2 {
+    animation: syWaterBubble 1.5s ease-out 0.25s infinite;
+}
+
+.github-bubble-link:hover .b3 {
+    animation: syWaterBubble 1.15s ease-out 0.45s infinite;
+}
+
+.github-bubble-link:hover .b4 {
+    animation: syWaterBubble 1.4s ease-out 0.15s infinite;
+}
+
+@keyframes syWaterBubble {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    25% {
+        opacity: 0.85;
+    }
+
+    70% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-24px) translateX(3px) scale(1.15);
+    }
+}

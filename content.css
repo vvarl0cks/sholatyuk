@@ -1,0 +1,323 @@
+#sholatyuk-root,
+#sholatyuk-root *,
+#sholatyuk-root *::before,
+#sholatyuk-root *::after {
+    box-sizing: border-box !important;
+}
+
+#sholatyuk-root {
+    --sy-bg: #FAF7F0;
+    --sy-surface: #F2ECE1;
+    --sy-text: #1B2A24;
+    --sy-muted: #5F6F68;
+    --sy-accent: #1E6B52;
+    --sy-accent-soft: rgba(30, 107, 82, 0.12);
+    --sy-gold: #C59B43;
+    --sy-border: #E2D9C8;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+#sholatyuk-root.sy-dark {
+    --sy-bg: #101715;
+    --sy-surface: #17221E;
+    --sy-text: #F2EFE9;
+    --sy-muted: #93A59E;
+    --sy-accent: #34A882;
+    --sy-accent-soft: rgba(52, 168, 130, 0.15);
+    --sy-gold: #D4AF61;
+    --sy-border: #24352F;
+}
+
+#sholatyuk-root .sy-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+    background: var(--sy-bg) !important;
+    color: var(--sy-text) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 28px !important;
+    overflow-y: auto !important;
+    animation: syFadeIn 0.3s ease-out;
+}
+
+/* Container 2 Kotak dengan Jarak Tengah yang Jelas & Simetris */
+#sholatyuk-root .sy-split-stage {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 32px !important;
+    column-gap: 32px !important;
+    row-gap: 24px !important;
+    max-width: 992px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+#sholatyuk-root .sy-split-stage.sy-single-card {
+    max-width: 480px !important;
+}
+
+/* Kedua Kotak (Kiri & Kanan) Dikunci Lebar & Tinggi Persis Sama */
+#sholatyuk-root .sy-poster-box,
+#sholatyuk-root .sy-card {
+    flex: 1 1 0px !important;
+    width: 480px !important;
+    max-width: 480px !important;
+    height: 492px !important;
+    min-height: 492px !important;
+    max-height: 492px !important;
+    margin: 0 !important;
+    background: var(--sy-surface) !important;
+    border: 1px solid var(--sy-border) !important;
+    border-radius: 26px !important;
+    padding: 24px !important;
+    box-shadow: 0 24px 64px rgba(16, 23, 21, 0.12) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+/* Wadah Dalam Gambar agar Mengisi Penuh Tinggi & Lebar Frame Kiri */
+#sholatyuk-root .sy-poster-inner {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--sy-border) !important;
+    background: var(--sy-bg) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#sholatyuk-root .sy-poster-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+#sholatyuk-root .sy-card {
+    padding: 30px 28px !important;
+    text-align: center !important;
+}
+
+@media (max-width: 900px) {
+    #sholatyuk-root .sy-split-stage {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+    }
+
+    #sholatyuk-root .sy-poster-box,
+    #sholatyuk-root .sy-card {
+        width: 100% !important;
+        max-width: 460px !important;
+        height: auto !important;
+        min-height: 420px !important;
+        max-height: none !important;
+    }
+
+    #sholatyuk-root .sy-poster-box {
+        aspect-ratio: 1 / 1 !important;
+    }
+}
+
+#sholatyuk-root .sy-badge {
+    display: inline-block !important;
+    align-self: center !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: var(--sy-accent-soft) !important;
+    color: var(--sy-accent) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 10px !important;
+}
+
+#sholatyuk-root .sy-title {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--sy-text) !important;
+    margin: 0 0 4px !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.25 !important;
+}
+
+/* Round Countdown Timer 7 Menit */
+#sholatyuk-root .sy-ring-wrap {
+    position: relative !important;
+    width: 92px !important;
+    height: 92px !important;
+    margin: 12px auto 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#sholatyuk-root .sy-ring-svg {
+    transform: rotate(-90deg) !important;
+    width: 92px !important;
+    height: 92px !important;
+}
+
+#sholatyuk-root .sy-ring-track {
+    fill: none !important;
+    stroke: var(--sy-border) !important;
+    stroke-width: 6 !important;
+}
+
+#sholatyuk-root .sy-ring-progress {
+    fill: none !important;
+    stroke: var(--sy-accent) !important;
+    stroke-width: 6 !important;
+    stroke-linecap: round !important;
+    transition: stroke-dashoffset 0.95s linear;
+}
+
+#sholatyuk-root .sy-ring-label {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#sholatyuk-root .sy-ring-time {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--sy-text) !important;
+    line-height: 1.1 !important;
+}
+
+#sholatyuk-root .sy-ring-sub {
+    font-size: 9.5px !important;
+    color: var(--sy-muted) !important;
+    margin-top: 2px !important;
+}
+
+/* Adhan Audio Control Pill */
+#sholatyuk-root .sy-audio-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    gap: 8px !important;
+    background: var(--sy-bg) !important;
+    border: 1px solid var(--sy-border) !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    margin-top: 6px !important;
+    font-size: 12px !important;
+    color: var(--sy-muted) !important;
+}
+
+#sholatyuk-root .sy-audio-toggle {
+    background: none !important;
+    border: none !important;
+    color: var(--sy-accent) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+}
+
+#sholatyuk-root .sy-audio-slider {
+    width: 68px !important;
+    accent-color: var(--sy-accent) !important;
+    cursor: pointer !important;
+}
+
+#sholatyuk-root .sy-quote {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--sy-muted) !important;
+    margin: 14px 0 20px !important;
+    padding: 13px 16px !important;
+    border-radius: 16px !important;
+    background: var(--sy-bg) !important;
+    border: 1px solid var(--sy-border) !important;
+}
+
+#sholatyuk-root .sy-actions {
+    display: flex !important;
+    gap: 10px !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+}
+
+#sholatyuk-root .sy-btn {
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 12px 20px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+#sholatyuk-root .sy-btn:hover {
+    transform: translateY(-1px) !important;
+    opacity: 0.94 !important;
+}
+
+#sholatyuk-root .sy-btn-primary {
+    background: var(--sy-accent) !important;
+    color: #FAF7F0 !important;
+}
+
+#sholatyuk-root .sy-btn-ghost {
+    background: var(--sy-bg) !important;
+    color: var(--sy-text) !important;
+    border: 1px solid var(--sy-border) !important;
+}
+
+/* Pre-Adhan & Meeting Guard Banner */
+#sholatyuk-root .sy-banner {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    z-index: 2147483647 !important;
+    max-width: 370px !important;
+    background: var(--sy-surface) !important;
+    color: var(--sy-text) !important;
+    border: 1px solid var(--sy-border) !important;
+    border-left: 5px solid var(--sy-accent) !important;
+    border-radius: 18px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 14px 36px rgba(16, 23, 21, 0.16) !important;
+    animation: sySlideUp 0.3s ease-out;
+}
+
+@keyframes syFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes sySlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
