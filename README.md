@@ -9,6 +9,15 @@
 
 ---
 
+## 🖼️ App Preview & Screenshots
+
+| Extension Popup (Schedule & GPS) | Twin Split-Card Prayer Overlay |
+| :---: | :---: |
+| <img src="preview/popup-preview.png" alt="SholatYuk Popup Schedule" width="320" /> | <img src="preview/overlay-preview.png" alt="SholatYuk Twin Split-Card Overlay" width="520" /> |
+| *Warm Parchment UI with live countdown & automatic GPS detection* | *Symmetrical Twin Split-Card layout with reflection poster & 7-minute timer* |
+
+---
+
 ## ✨ Key Features
 
 * **🕌 Offline Prayer Schedule Engine (`Kemenag RI`):** Computes daily prayer times (*Fajr, Dhuhr, Asr, Maghrib, Isha*) locally using astronomical formulas (`praytime.js`) with automatic GPS coordinate, city name, and UTC timezone detection.
@@ -36,6 +45,7 @@ sholatyuk/
 ├── content.css         # Overlay layout, poster card, & rotating RGB pill border styles
 ├── icons/              # Extension toolbar icons (16px, 48px, 128px)
 ├── images/             # Dedicated reflection posters (subuh, zuhur, ashar, maghrib, isya)
+├── preview/            # README preview screenshots (popup-preview.png, overlay-preview.png)
 └── audio/
     └── azan.mp3        # Offline fallback Adhan audio file
 ```
