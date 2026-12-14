@@ -1,6 +1,10 @@
 // background.js — SholatYuk Service Worker
 if (typeof importScripts === 'function' && typeof PrayerCalc === 'undefined') {
-    importScripts('praytime.js');
+    try {
+        importScripts('praytime.js');
+    } catch (err) {
+        console.warn('SholatYuk: praytime.js import warning:', err);
+    }
 }
 
 const DEFAULT_SETTINGS = {
@@ -40,6 +44,8 @@ async function broadcastToActiveTab(payload) {
 }
 
 async function checkPrayerSchedule() {
+    if (typeof PrayerCalc === 'undefined') return;
+
     const settings = await getSettings();
     const now = new Date();
     const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;

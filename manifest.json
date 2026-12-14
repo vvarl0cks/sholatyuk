@@ -1,23 +1,49 @@
 {
     "manifest_version": 3,
-    "name": "SholatYuk",
+    "name": "SholatYuk — Pengingat Salat & Fokus",
     "version": "0.1.7",
     "description": "Pengingat waktu salat 100% offline-first dengan auto-pause media, azan lembut, dan Smart Meeting Guard.",
+    "icons": {
+        "16": "icons/icon-16.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
+    },
     "permissions": [
-        "storage",
         "alarms",
+        "geolocation",
         "scripting",
-        "activeTab"
+        "storage",
+        "tabs"
     ],
     "host_permissions": [
         "<all_urls>"
     ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "images/*",
+                "audio/azan.mp3"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
     "background": {
-        "service_worker": "background.js"
+        "service_worker": "background.js",
+        "scripts": [
+            "praytime.js",
+            "background.js"
+        ]
     },
     "action": {
         "default_popup": "popup.html",
-        "default_title": "SholatYuk"
+        "default_title": "SholatYuk — Jadwal Salat",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "48": "icons/icon-48.png",
+            "128": "icons/icon-128.png"
+        }
     },
     "content_scripts": [
         {
@@ -33,17 +59,15 @@
             "run_at": "document_idle"
         }
     ],
-    "web_accessible_resources": [
-        {
-            "resources": [
-                "images/*.png",
-                "images/*.jpg",
-                "images/*.webp",
-                "audio/azan.mp3"
-            ],
-            "matches": [
-                "<all_urls>"
-            ]
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "sholatyuk@sigit.co.uk",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
         }
-    ]
+    }
 }
