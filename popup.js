@@ -20,6 +20,18 @@ const I18N = {
         aboutTitleBtn: 'Tentang SholatYuk',
         aboutTitle: 'Tentang SholatYuk',
         aboutDesc: 'Ekstensi browser ringan 100% offline-first untuk menjaga waktu salat di tengah aktivitas kerja dan browsing tanpa perlu akun atau server.',
+        aboutLinks: [
+            {
+                name: '🌐 Landing Page',
+                desc: 'sholatyuk.sigit.co.uk',
+                url: 'https://sholatyuk.sigit.co.uk'
+            },
+            {
+                name: '💻 Repository',
+                desc: 'github.com/vvarl0cks/sholatyuk',
+                url: 'https://github.com/vvarl0cks/sholatyuk'
+            }
+        ],
         aboutFeaturesTitle: 'Fitur Utama',
         aboutFeatures: [
             '🕌 <strong>Jadwal Presisi Offline:</strong> Kalkulasi waktu salat standar Kemenag RI & deteksi GPS otomatis.',
@@ -67,6 +79,18 @@ const I18N = {
         aboutTitleBtn: 'About SholatYuk',
         aboutTitle: 'About SholatYuk',
         aboutDesc: 'A lightweight, 100% zero-backend browser extension designed to help you pause work and honor daily prayer times effortlessly.',
+        aboutLinks: [
+            {
+                name: '🌐 Landing Page',
+                desc: 'sholatyuk.sigit.co.uk',
+                url: 'https://sholatyuk.sigit.co.uk'
+            },
+            {
+                name: '💻 Repository',
+                desc: 'github.com/vvarl0cks/sholatyuk',
+                url: 'https://github.com/vvarl0cks/sholatyuk'
+            }
+        ],
         aboutFeaturesTitle: 'Key Features',
         aboutFeatures: [
             '🕌 <strong>Offline Prayer Calculation:</strong> Accurate prayer times with automatic GPS location detection.',
@@ -160,6 +184,17 @@ function render() {
 
     document.getElementById('about-title').textContent = t.aboutTitle;
     document.getElementById('about-desc').textContent = t.aboutDesc;
+
+    document.getElementById('about-official-links').innerHTML = t.aboutLinks.map((item) => `
+    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="sister-app-item">
+      <div class="sister-app-info">
+        <span class="sister-app-name">${item.name}</span>
+        <span class="sister-app-desc">${item.desc}</span>
+      </div>
+      <span class="sister-app-arrow" aria-hidden="true">↗</span>
+    </a>
+  `).join('');
+
     document.getElementById('about-features-title').textContent = t.aboutFeaturesTitle;
     document.getElementById('about-features-list').innerHTML = t.aboutFeatures.map((item) => `<li>${item}</li>`).join('');
 
