@@ -16,21 +16,24 @@
 
 | Schedule & Control Popup | Twin Split-Card Prayer Overlay |
 | :---: | :---: |
-| <img src="images/popup_preview.png" alt="SholatYuk Popup Preview" width="260" /> | <img src="images/overlay_preview.png" alt="SholatYuk Overlay Preview" width="520" /> |
+| ![Schedule & Control Popup](images/popup_preview.png) | ![Twin Split-Card Prayer Overlay](images/overlay_preview.png) |
 
 ## ✨ Key Features
 
 * **Offline Astronomical Prayer Calculation:** Built-in `PrayTime.js` engine supporting **Kemenag RI** standards alongside one-click GPS coordinate, city name, and timezone detection.
 * **Warm Mushaf Aesthetic & Adaptive Theme:** Crafted with a soothing *Warm Parchment & Emerald-Gold* palette (`#FAF7F0` & `#1E6B52`) and an eye-friendly *Midnight Emerald-Slate* dark mode.
-* **10-Minute Pre-Adhan Gentle Nudge:** Non-intrusive corner notification banner reminding you to wrap up tasks and prepare for Wudu before the prayer time enters.
+* **Multi-Stage Prayer Alerts (10m Banner, 5m Pre-Adhan & Exact Adhan):**
+  * **10 Minutes Before Prayer:** Non-intrusive corner notification banner reminding you to wrap up tasks and prepare for Wudu.
+  * **5 Minutes Before & Exact Prayer Time:** Full-screen twin split-card overlay featuring uniform `46px` action buttons—**I Have Prayed** (highlighted with an eye-catching rotating RGB pill border) and **Snooze 5 Mins**.
+* **Dedicated View-Only Preview Mode:** Previewing the **Prayer Screen** from the popup opens in safe read-only preview mode with a single **Close Preview** button, preventing accidental 5-minute snooze loops outside actual prayer times.
 * **Twin Split-Card Full-Screen Prayer Overlay:**
-  * Displays a symmetrical **two-card layout** (`32px` center gap): a framed local prayer visual (`subuh`, `zuhur`, `ashar`, `maghrib`, `isya`) on the left paired with an identical-height reminder card on the right.
+  * Displays a symmetrical **two-card layout** (`32px` center gap): a framed local prayer visual (`subuh`, `zuhur`, `ashar`, `maghrib`, `isya` with automatic `.png`/`.jpg`/`.jpeg`/`.webp` format detection) on the left paired with an identical-height reminder card on the right.
   * Automatically plays a soothing Adhan (`50%` default volume) with built-in mute/unmute, volume slider, and a Web Audio chime fallback.
   * Includes a **7-minute circular SVG countdown timer** that automatically closes the overlay and resumes work when finished.
 * **Smart Media Auto-Pause:** Automatically pauses playing `<video>` and `<audio>` elements (such as YouTube or Spotify Web) when the prayer overlay triggers, and resumes playback once dismissed.
 * **Smart Meeting Guard:** Automatically detects active video calls on **Google Meet**, **Zoom**, and **Microsoft Teams**, downgrading the full-screen lock into a quiet corner banner so live meetings are never interrupted.
 * **Bilingual Support (ID / EN):** Instant language toggle with crisp SVG flag icons (Indonesian & British flags) translating all schedules, overlays, and About sections.
-* **Sister Islamic Apps Directory:** Quick access inside the **About** tab to companion tools: [Digital Al-Qur'an](https://quran.sigit.co.uk), [Asmaul Husna](https://asmaulhusna.sigit.co.uk), and [Qadha Tracker](https://qadha.sigit.co.uk).
+* **Sister Islamic Apps Directory:** Quick access inside the **About** tab to companion tools: [Digital Al-Qur’an](https://quran.sigit.co.uk), [Asmaul Husna](https://asmaulhusna.sigit.co.uk), and [Qadha Tracker](https://qadha.sigit.co.uk).
 
 ## 🚀 How to Install
 
@@ -70,24 +73,24 @@
 * **Language Toggle (Flag Icon):** Switch seamlessly between **Bahasa Indonesia (ID)** and **English (EN)**.
 * **Theme Toggle (`🌓`):** Switch between the warm parchment light mode and midnight emerald dark mode.
 * **About (`i`):** View extension details, feature highlights, sister Islamic apps, and project credits.
-* **Custom Prayer Posters:** Place `.jpg` (or `.png`) images named `subuh`, `zuhur`, `ashar`, `maghrib`, and `isya` inside the `images/` folder to display tailored reminder posters alongside each prayer overlay.
+* **Custom Prayer Posters:** Place `.png`, `.jpg`, `.jpeg`, or `.webp` images named `subuh`, `zuhur`, `ashar`, `maghrib`, and `isya` inside the `images/` folder to display tailored reminder posters alongside each prayer overlay.
 
 ### 3. Preview Reminders Anytime
 
 * Open any regular website tab (e.g., Google, YouTube, or an article—*browser internal `chrome://` or `opera://` pages restrict extension overlays*).
 * Open the **SholatYuk** popup and click:
   * **10m Banner:** Previews the corner notification that appears 10 minutes before prayer time.
-  * **Prayer Screen:** Previews the twin split-card prayer overlay with the prayer poster, 50% Adhan audio, and 7-minute auto-close timer.
+  * **Prayer Screen:** Opens the twin split-card overlay in **Preview Mode** with a dedicated **Close Preview** button so you can inspect the layout and audio without triggering real prayer snooze timers.
 
 ### 4. Daily Workflow When Prayer Time Arrives
 
 1. **10 Minutes Before Prayer:** A gentle corner banner notifies you to wrap up your work and prepare for Wudu.
-2. **At Exact Prayer Time:**
+2. **5 Minutes Before & At Exact Prayer Time:**
    * Any playing video or audio automatically pauses.
    * The twin split-card prayer overlay appears with the corresponding prayer poster on the left, soft Adhan (`50%` volume—adjustable via the built-in slider), and a **07:00 circular countdown timer** on the right.
    * *Note:* If you are in an active **Google Meet**, **Zoom**, or **Microsoft Teams** call, SholatYuk automatically switches to a non-intrusive corner banner instead of locking your screen.
 3. **Confirming Prayer:**
-   * Click **I Have Prayed** to dismiss the overlay immediately and resume your paused media.
+   * Click **I Have Prayed** (highlighted with the rotating RGB border) to dismiss the overlay immediately, clear any pending snooze alarms, and resume your paused media.
    * Click **Snooze 5 Mins** if you need five extra minutes before starting prayer, or leave the overlay unattended—it will automatically close and resume your media once the 7-minute timer finishes.
 
 ## 🛠️ Tech Stack & Project Structure
@@ -99,11 +102,11 @@
 
 ```text
 sholatyuk/
-├── manifest.json       # Cross-browser Manifest V3 configuration & permissions
+├── manifest.json       # Cross-browser Manifest V3 configuration & web_accessible_resources
 ├── background.js       # Service worker for 1-minute schedule checks, alarms & snooze
 ├── praytime.js         # Offline astronomical prayer time calculation library
-├── content.js          # Twin split-card overlay, 7-min countdown & 50% Adhan player
-├── content.css         # CSS-isolated styling for symmetrical twin cards, posters & banners
+├── content.js          # Twin split-card overlay, preview mode, multi-format poster loader & Adhan
+├── content.css         # CSS-isolated styling for symmetrical twin cards, RGB pill & banners
 ├── popup.html          # Extension popup UI (Schedule, About & Sister Apps views)
 ├── popup.css           # Emerald-Gold / Warm Parchment theme & water-bubble animations
 ├── popup.js            # Popup controller, GPS & city detection, bilingual i18n & preview
@@ -130,6 +133,14 @@ SholatYuk is built on strict **Privacy-by-Design** principles:
 
 ## 📜 Changelog
 
+### `[v0.1.7]` — Preview Mode Isolation, 5-Min Pre-Adhan Trigger, Uniform RGB Buttons & Smart Poster Fallback
+
+* **Added:** Separated **Preview Mode** (`isPreview: true` when launched from the popup) from **Scheduled Prayer Mode**—displaying a dedicated **Close Preview** button during manual previews so users never trigger accidental 5-minute snooze loops outside actual prayer times.
+* **Added:** Automated **5-minute pre-Adhan** full overlay trigger alongside the 10-minute banner and exact Adhan trigger in `background.js`, plus automatic snooze alarm cleanup when **I Have Prayed** is confirmed.
+* **Improved:** Standardized all overlay action buttons (`I Have Prayed`, `Snooze 5 Mins`, and `Close Preview`) to a uniform `46px` pill height for crisp horizontal alignment.
+* **Added:** Smooth rotating RGB `conic-gradient` border animation around the primary **I Have Prayed** button (`prefers-reduced-motion` compliant).
+* **Fixed:** Added automatic multi-extension image fallback (`.png` → `.jpg` → `.jpeg` → `.webp`) and `web_accessible_resources` (`images/*`) configuration so dedicated prayer posters reliably render across all pages.
+
 ### `[v0.1.6]` — GPS City Detection, Sister Apps Directory, Privacy Policy & UI Previews
 
 * **Added:** `"geolocation"` permission in `manifest.json` alongside reverse-geocoding city lookup (OpenStreetMap Nominatim) and clear bilingual error messages when clicking **Detect GPS Location**.
@@ -138,8 +149,8 @@ SholatYuk is built on strict **Privacy-by-Design** principles:
 
 ### `[v0.1.5]` — Twin Split-Card Prayer Visuals, Streamlined Flow & 50% Adhan Default
 
-* **Added:** Symmetrical **twin split-card layout** on the full-screen prayer overlay—displaying dedicated prayer visuals (`images/subuh`, `zuhur`, `ashar`, `maghrib`, `isya` with `.jpg`/`.png` fallback) inside a matching card frame on the left, evenly spaced (`32px` gap) beside the reminder card on the right.
-* **Improved:** Hardened `content.css` with scoped `box-sizing: border-box` and fixed uniform card heights (`492px`) so host website styles never distort alignment or spacing.
+* **Added:** Symmetrical **twin split-card layout** on the full-screen prayer overlay—displaying dedicated prayer visuals (`images/subuh`, `zuhur`, `ashar`, `maghrib`, `isya`) inside a matching card frame on the left, evenly spaced (`32px` gap) beside the reminder card on the right.
+* **Improved:** Hardened `content.css` with scoped `box-sizing: border-box` and fixed uniform card heights (`490px`) so host website styles never distort alignment or spacing.
 * **Updated:** Raised default Adhan audio volume from `35%` to **`50%`** for clearer playback upon trigger.
 * **Removed:** Removed the post-prayer 33x Tasbih counter and daily streak tracker from the popup, overlay, and About view for a cleaner, faster single-click dismissal flow.
 

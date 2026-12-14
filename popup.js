@@ -234,6 +234,7 @@ async function triggerOnActiveTab(mode) {
     const payload = {
         type: 'TRIGGER_PRAYER',
         mode,
+        isPreview: true,
         prayer: nextPrayer.key,
         time: nextPrayer.time,
         minutesLeft: 10,

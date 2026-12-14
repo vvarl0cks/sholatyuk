@@ -1,5 +1,5 @@
-// background.js — SholatYuk Cross-Browser Background Worker
-if (typeof importScripts === 'function') {
+// background.js — SholatYuk Service Worker
+if (typeof importScripts === 'function' && typeof PrayerCalc === 'undefined') {
     importScripts('praytime.js');
 }
 
@@ -16,91 +16,16 @@ const DEFAULT_SETTINGS = {
     lastTriggeredKey: ''
 };
 
-chrome.runtime.onInstalled.addListener(async () => {
-    const existing = await chrome.storage.local.get('settings');
-    if (!existing.settings) {
-        await chrome.storage.local.set({ settings: DEFAULT_SETTINGS });
-    } else if (existing.settings.adhanVolume === 0.35 || typeof existing.settings.adhanVolume !== 'number') {
-        existing.settings.adhanVolume = 0.5;
-        await chrome.storage.local.set({ settings: existing.settings });
-    }
-    await ensureAlarm();
-});
-
-chrome.runtime.onStartup.addListener(async () => {
-    await ensureAlarm();
-});
-
-async function ensureAlarm() {
-    const alarm = await chrome.alarms.get('sholatyuk_tick');
-    if (!alarm) {
-        chrome.alarms.create('sholatyuk_tick', { periodInMinutes: 1 });
-    }
-}
-
-chrome.alarms.onAlarm.addListener(async (alarm) => {
-    if (alarm.name === 'sholatyuk_tick') {
-        await checkPrayerSchedule();
-    } else if (alarm.name.startsWith('sholatyuk_snooze_')) {
-        const prayerName = alarm.name.replace('sholatyuk_snooze_', '');
-        const { settings = DEFAULT_SETTINGS } = await chrome.storage.local.get('settings');
-        const times = PrayerCalc.getTimes(new Date(), settings.lat, settings.lng, settings.tz, settings.method);
-        await broadcastToActiveTab({
-            type: 'TRIGGER_PRAYER',
-            prayer: prayerName,
-            time: times[prayerName] || '',
-            mode: 'full',
-            settings
-        });
-    }
-});
-
-async function checkPrayerSchedule() {
-    const { settings = DEFAULT_SETTINGS } = await chrome.storage.local.get('settings');
-    const now = new Date();
-    const times = PrayerCalc.getTimes(now, settings.lat, settings.lng, settings.tz, settings.method);
-    const dateStr = now.toISOString().slice(0, 10);
-    const currentHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-    for (const [prayer, timeStr] of Object.entries(times)) {
-        const triggerKey = `${dateStr}_${prayer}_full`;
-        if (currentHHMM === timeStr && settings.lastTriggeredKey !== triggerKey) {
-            settings.lastTriggeredKey = triggerKey;
-            await chrome.storage.local.set({ settings });
-            await broadcastToActiveTab({ type: 'TRIGGER_PRAYER', prayer, time: timeStr, mode: 'full', settings });
-            return;
-        }
-
-        const preTimeStr = subtractMinutes(timeStr, settings.preAdhanMinutes || 10);
-        const preKey = `${dateStr}_${prayer}_pre`;
-        if (currentHHMM === preTimeStr && settings.lastTriggeredKey !== preKey) {
-            settings.lastTriggeredKey = preKey;
-            await chrome.storage.local.set({ settings });
-            await broadcastToActiveTab({
-                type: 'TRIGGER_PRAYER',
-                prayer,
-                time: timeStr,
-                minutesLeft: settings.preAdhanMinutes || 10,
-                mode: 'pre',
-                settings
-            });
-            return;
-        }
-    }
-}
-
-function subtractMinutes(hhmm, mins) {
-    const [h, m] = hhmm.split(':').map(Number);
-    let total = h * 60 + m - mins;
-    if (total < 0) total += 1440;
-    return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+async function getSettings() {
+    const data = await chrome.storage.local.get('settings');
+    return { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
 }
 
 async function broadcastToActiveTab(payload) {
-    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-    const tab = tabs[0];
-    if (!tab?.id || !tab.url || /^(chrome|opera|edge|about|moz-extension):/i.test(tab.url)) return;
-
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.id || !tab.url || /^(chrome|opera|edge|about|moz-extension):/i.test(tab.url)) {
+        return;
+    }
     try {
         await chrome.tabs.sendMessage(tab.id, payload);
     } catch (_) {
@@ -108,17 +33,134 @@ async function broadcastToActiveTab(payload) {
             await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['content.css'] });
             await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
             await chrome.tabs.sendMessage(tab.id, payload);
-        } catch (_) { }
+        } catch (err) {
+            console.warn('SholatYuk: unable to inject into active tab', err);
+        }
     }
 }
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg.type === 'SNOOZE_PRAYER') {
-        chrome.alarms.create(`sholatyuk_snooze_${msg.prayer}`, { delayInMinutes: 5 });
-        sendResponse({ ok: true });
-        return false;
+async function checkPrayerSchedule() {
+    const settings = await getSettings();
+    const now = new Date();
+    const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    const times = PrayerCalc.getTimes(now, settings.lat, settings.lng, settings.tz, settings.method);
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+
+    for (const [prayer, timeStr] of Object.entries(times)) {
+        const [h, m] = timeStr.split(':').map(Number);
+        const prayerMins = h * 60 + m;
+        const diff = prayerMins - nowMins;
+
+        // 10-minute (or configured) pre-adhan banner
+        if (diff === (settings.preAdhanMinutes || 10)) {
+            const triggerId = `${dateKey}_${prayer}_pre`;
+            if (settings.lastTriggeredKey !== triggerId) {
+                settings.lastTriggeredKey = triggerId;
+                await chrome.storage.local.set({ settings });
+                await broadcastToActiveTab({
+                    type: 'TRIGGER_PRAYER',
+                    mode: 'pre',
+                    isPreview: false,
+                    prayer,
+                    time: timeStr,
+                    minutesLeft: diff,
+                    settings
+                });
+            }
+        }
+
+        // 5-minute pre-adhan reminder overlay
+        if (diff === 5) {
+            const triggerId = `${dateKey}_${prayer}_pre5`;
+            if (settings.lastTriggeredKey !== triggerId) {
+                settings.lastTriggeredKey = triggerId;
+                await chrome.storage.local.set({ settings });
+                await broadcastToActiveTab({
+                    type: 'TRIGGER_PRAYER',
+                    mode: 'full',
+                    isPreview: false,
+                    prayer,
+                    time: timeStr,
+                    minutesLeft: 5,
+                    settings
+                });
+            }
+        }
+
+        // Exact Adhan time overlay
+        if (diff === 0) {
+            const triggerId = `${dateKey}_${prayer}_full`;
+            if (settings.lastTriggeredKey !== triggerId) {
+                settings.lastTriggeredKey = triggerId;
+                await chrome.storage.local.set({ settings });
+                await chrome.alarms.clear('sholatyuk_snooze');
+                await broadcastToActiveTab({
+                    type: 'TRIGGER_PRAYER',
+                    mode: 'full',
+                    isPreview: false,
+                    prayer,
+                    time: timeStr,
+                    minutesLeft: 0,
+                    settings
+                });
+            }
+        }
     }
-    return false;
+}
+
+function ensureMainAlarm() {
+    chrome.alarms.get('sholatyuk_check', (alarm) => {
+        if (!alarm) {
+            chrome.alarms.create('sholatyuk_check', { periodInMinutes: 1 });
+        }
+    });
+}
+
+chrome.runtime.onInstalled.addListener(async () => {
+    const existing = await chrome.storage.local.get('settings');
+    if (!existing.settings) {
+        await chrome.storage.local.set({ settings: DEFAULT_SETTINGS });
+    }
+    ensureMainAlarm();
+    checkPrayerSchedule();
 });
 
-ensureAlarm();
+chrome.runtime.onStartup.addListener(() => {
+    ensureMainAlarm();
+    checkPrayerSchedule();
+});
+
+chrome.alarms.onAlarm.addListener(async (alarm) => {
+    if (alarm.name === 'sholatyuk_check') {
+        await checkPrayerSchedule();
+    } else if (alarm.name === 'sholatyuk_snooze') {
+        const data = await chrome.storage.local.get(['snoozeTarget', 'settings']);
+        if (data.snoozeTarget) {
+            const settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
+            await broadcastToActiveTab({
+                type: 'TRIGGER_PRAYER',
+                mode: 'full',
+                isPreview: false,
+                prayer: data.snoozeTarget.prayer,
+                time: data.snoozeTarget.time,
+                minutesLeft: 0,
+                settings
+            });
+        }
+    }
+});
+
+chrome.runtime.onMessage.addListener((msg) => {
+    if (!msg) return;
+    if (msg.type === 'SNOOZE_PRAYER') {
+        chrome.storage.local.set({
+            snoozeTarget: { prayer: msg.prayer, time: msg.time }
+        });
+        chrome.alarms.create('sholatyuk_snooze', { delayInMinutes: 5 });
+    } else if (msg.type === 'PRAYED_CONFIRMED') {
+        chrome.alarms.clear('sholatyuk_snooze');
+        chrome.storage.local.remove('snoozeTarget');
+    }
+});
+
+ensureMainAlarm();

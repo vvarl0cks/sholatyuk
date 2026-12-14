@@ -1,303 +1,356 @@
-#sholatyuk-root,
-#sholatyuk-root *,
-#sholatyuk-root *::before,
-#sholatyuk-root *::after {
-    box-sizing: border-box !important;
-}
-
+/* content.css — SholatYuk Twin Split-Card Overlay & Banner */
 #sholatyuk-root {
     --sy-bg: #FAF7F0;
-    --sy-surface: #F2ECE1;
+    --sy-card: #F3ECE0;
+    --sy-card-inner: #FAF7F0;
+    --sy-border: #E2D9C8;
     --sy-text: #1B2A24;
     --sy-muted: #5F6F68;
     --sy-accent: #1E6B52;
+    --sy-accent-hover: #175641;
     --sy-accent-soft: rgba(30, 107, 82, 0.12);
     --sy-gold: #C59B43;
-    --sy-border: #E2D9C8;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    --sy-shadow: 0 24px 60px rgba(27, 42, 36, 0.14);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 #sholatyuk-root.sy-dark {
     --sy-bg: #101715;
-    --sy-surface: #17221E;
+    --sy-card: #17221E;
+    --sy-card-inner: #1D2B26;
+    --sy-border: #253630;
     --sy-text: #F2EFE9;
     --sy-muted: #93A59E;
     --sy-accent: #34A882;
-    --sy-accent-soft: rgba(52, 168, 130, 0.15);
+    --sy-accent-hover: #2B8F6E;
+    --sy-accent-soft: rgba(52, 168, 130, 0.16);
     --sy-gold: #D4AF61;
-    --sy-border: #24352F;
+    --sy-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
+/* 10-Minute Pre-Adhan Banner */
+#sholatyuk-root .sy-banner {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2147483647;
+    width: 340px;
+    background: var(--sy-card);
+    color: var(--sy-text);
+    border: 1.5px solid var(--sy-border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: var(--sy-shadow);
+    animation: sySlideIn 0.3s ease;
+}
+
+#sholatyuk-root .sy-banner-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+#sholatyuk-root .sy-close-icon {
+    background: transparent;
+    border: none;
+    color: var(--sy-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+#sholatyuk-root .sy-close-icon:hover {
+    background: var(--sy-accent-soft);
+    color: var(--sy-text);
+}
+
+#sholatyuk-root .sy-banner-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+#sholatyuk-root .sy-time-gold {
+    color: var(--sy-gold);
+}
+
+#sholatyuk-root .sy-banner-sub {
+    font-size: 13px;
+    color: var(--sy-muted);
+    line-height: 1.45;
+}
+
+/* Fullscreen Warm Backdrop */
 #sholatyuk-root .sy-overlay {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 2147483647 !important;
-    background: var(--sy-bg) !important;
-    color: var(--sy-text) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 28px !important;
-    overflow-y: auto !important;
-    animation: syFadeIn 0.3s ease-out;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: var(--sy-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: syFadeIn 0.25s ease;
 }
 
-/* Container 2 Kotak dengan Jarak Tengah yang Jelas & Simetris */
-#sholatyuk-root .sy-split-stage {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
-    justify-content: center !important;
-    gap: 32px !important;
-    column-gap: 32px !important;
-    row-gap: 24px !important;
-    max-width: 992px !important;
-    width: 100% !important;
-    margin: 0 auto !important;
+/* Twin Symmetrical Split-Card Container */
+#sholatyuk-root .sy-split-wrap {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 32px;
+    max-width: 960px;
+    width: 100%;
 }
 
-#sholatyuk-root .sy-split-stage.sy-single-card {
-    max-width: 480px !important;
-}
-
-/* Kedua Kotak (Kiri & Kanan) Dikunci Lebar & Tinggi Persis Sama */
-#sholatyuk-root .sy-poster-box,
 #sholatyuk-root .sy-card {
-    flex: 1 1 0px !important;
-    width: 480px !important;
-    max-width: 480px !important;
-    height: 492px !important;
-    min-height: 492px !important;
-    max-height: 492px !important;
-    margin: 0 !important;
-    background: var(--sy-surface) !important;
-    border: 1px solid var(--sy-border) !important;
-    border-radius: 26px !important;
-    padding: 24px !important;
-    box-shadow: 0 24px 64px rgba(16, 23, 21, 0.12) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
+    flex: 1 1 440px;
+    max-width: 440px;
+    min-height: 490px;
+    background: var(--sy-card);
+    border: 1.5px solid var(--sy-border);
+    border-radius: 26px;
+    box-shadow: var(--sy-shadow);
+    box-sizing: border-box;
 }
 
-/* Wadah Dalam Gambar agar Mengisi Penuh Tinggi & Lebar Frame Kiri */
-#sholatyuk-root .sy-poster-inner {
-    width: 100% !important;
-    height: 100% !important;
-    flex: 1 1 auto !important;
-    border-radius: 16px !important;
-    overflow: hidden !important;
-    border: 1px solid var(--sy-border) !important;
-    background: var(--sy-bg) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+/* Left Card: Prayer Poster */
+#sholatyuk-root .sy-poster-card {
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #sholatyuk-root .sy-poster-img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    display: block !important;
-    margin: 0 !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
 }
 
-#sholatyuk-root .sy-card {
-    padding: 30px 28px !important;
-    text-align: center !important;
+/* Right Card: Prayer Reminder */
+#sholatyuk-root .sy-reminder-card {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
-@media (max-width: 900px) {
-    #sholatyuk-root .sy-split-stage {
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 20px !important;
-    }
-
-    #sholatyuk-root .sy-poster-box,
-    #sholatyuk-root .sy-card {
-        width: 100% !important;
-        max-width: 460px !important;
-        height: auto !important;
-        min-height: 420px !important;
-        max-height: none !important;
-    }
-
-    #sholatyuk-root .sy-poster-box {
-        aspect-ratio: 1 / 1 !important;
-    }
+#sholatyuk-root .sy-pill {
+    display: inline-block;
+    background: var(--sy-accent-soft);
+    color: var(--sy-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
 }
 
-#sholatyuk-root .sy-badge {
-    display: inline-block !important;
-    align-self: center !important;
-    padding: 6px 14px !important;
-    border-radius: 999px !important;
-    background: var(--sy-accent-soft) !important;
-    color: var(--sy-accent) !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.04em !important;
-    text-transform: uppercase !important;
-    margin-bottom: 10px !important;
+#sholatyuk-root .sy-main-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--sy-text);
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
 }
 
-#sholatyuk-root .sy-title {
-    font-size: 26px !important;
-    font-weight: 700 !important;
-    color: var(--sy-text) !important;
-    margin: 0 0 4px !important;
-    letter-spacing: -0.02em !important;
-    line-height: 1.25 !important;
+#sholatyuk-root .sy-main-time {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--sy-gold);
+    margin-bottom: 18px;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Round Countdown Timer 7 Menit */
+/* 7-Minute Countdown Ring */
 #sholatyuk-root .sy-ring-wrap {
-    position: relative !important;
-    width: 92px !important;
-    height: 92px !important;
-    margin: 12px auto 6px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 18px;
 }
 
 #sholatyuk-root .sy-ring-svg {
-    transform: rotate(-90deg) !important;
-    width: 92px !important;
-    height: 92px !important;
+    transform: rotate(-90deg);
 }
 
 #sholatyuk-root .sy-ring-track {
-    fill: none !important;
-    stroke: var(--sy-border) !important;
-    stroke-width: 6 !important;
+    fill: none;
+    stroke: var(--sy-border);
+    stroke-width: 5;
 }
 
 #sholatyuk-root .sy-ring-progress {
-    fill: none !important;
-    stroke: var(--sy-accent) !important;
-    stroke-width: 6 !important;
-    stroke-linecap: round !important;
-    transition: stroke-dashoffset 0.95s linear;
+    fill: none;
+    stroke: var(--sy-accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.9s linear;
 }
 
-#sholatyuk-root .sy-ring-label {
-    position: absolute !important;
-    inset: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
+#sholatyuk-root .sy-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
-#sholatyuk-root .sy-ring-time {
-    font-size: 17px !important;
-    font-weight: 700 !important;
-    font-variant-numeric: tabular-nums !important;
-    color: var(--sy-text) !important;
-    line-height: 1.1 !important;
+#sholatyuk-root .sy-countdown {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--sy-text);
+    font-variant-numeric: tabular-nums;
 }
 
-#sholatyuk-root .sy-ring-sub {
-    font-size: 9.5px !important;
-    color: var(--sy-muted) !important;
-    margin-top: 2px !important;
+#sholatyuk-root .sy-autoclose {
+    font-size: 9.5px;
+    color: var(--sy-muted);
 }
 
-/* Adhan Audio Control Pill */
+/* Audio Pill */
 #sholatyuk-root .sy-audio-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    align-self: center !important;
-    gap: 8px !important;
-    background: var(--sy-bg) !important;
-    border: 1px solid var(--sy-border) !important;
-    border-radius: 999px !important;
-    padding: 5px 14px !important;
-    margin-top: 6px !important;
-    font-size: 12px !important;
-    color: var(--sy-muted) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sy-card-inner);
+    border: 1px solid var(--sy-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 16px;
 }
 
-#sholatyuk-root .sy-audio-toggle {
-    background: none !important;
-    border: none !important;
-    color: var(--sy-accent) !important;
-    font-weight: 600 !important;
-    font-size: 12px !important;
-    cursor: pointer !important;
-    padding: 0 !important;
+#sholatyuk-root .sy-mute-btn {
+    background: none;
+    border: none;
+    color: var(--sy-accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
-#sholatyuk-root .sy-audio-slider {
-    width: 68px !important;
-    accent-color: var(--sy-accent) !important;
-    cursor: pointer !important;
+#sholatyuk-root .sy-vol-slider {
+    width: 68px;
+    accent-color: var(--sy-accent);
+    cursor: pointer;
 }
 
-#sholatyuk-root .sy-quote {
-    font-size: 13.5px !important;
-    line-height: 1.6 !important;
-    color: var(--sy-muted) !important;
-    margin: 14px 0 20px !important;
-    padding: 13px 16px !important;
-    border-radius: 16px !important;
-    background: var(--sy-bg) !important;
-    border: 1px solid var(--sy-border) !important;
+/* Verse Box */
+#sholatyuk-root .sy-verse {
+    margin: 0 0 22px;
+    padding: 12px 16px;
+    background: var(--sy-card-inner);
+    border: 1px solid var(--sy-border);
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sy-muted);
 }
 
+/* Action Buttons — Uniform Height & RGB Rotating Pill Border */
 #sholatyuk-root .sy-actions {
-    display: flex !important;
-    gap: 10px !important;
-    justify-content: center !important;
-    flex-wrap: wrap !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
 }
 
 #sholatyuk-root .sy-btn {
-    border: none !important;
-    border-radius: 14px !important;
-    padding: 12px 20px !important;
-    font-size: 14.5px !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    height: 46px;
+    min-width: 154px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 #sholatyuk-root .sy-btn:hover {
-    transform: translateY(-1px) !important;
-    opacity: 0.94 !important;
+    transform: translateY(-1px);
 }
 
-#sholatyuk-root .sy-btn-primary {
-    background: var(--sy-accent) !important;
-    color: #FAF7F0 !important;
+/* Primary Button with Rotating RGB Round Border */
+@property --sy-rgb-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
 }
 
-#sholatyuk-root .sy-btn-ghost {
-    background: var(--sy-bg) !important;
-    color: var(--sy-text) !important;
-    border: 1px solid var(--sy-border) !important;
+#sholatyuk-root .sy-btn-primary.sy-btn-rgb {
+    position: relative;
+    padding: 2.5px;
+    border: none;
+    background: conic-gradient(from var(--sy-rgb-angle),
+            #ff3b30,
+            #ff9500,
+            #ffcc00,
+            #34c759,
+            #00c7be,
+            #007aff,
+            #af52de,
+            #ff2d55,
+            #ff3b30);
+    animation: syRgbSpin 2.6s linear infinite;
+    box-shadow: 0 4px 16px rgba(30, 107, 82, 0.25);
 }
 
-/* Pre-Adhan & Meeting Guard Banner */
-#sholatyuk-root .sy-banner {
-    position: fixed !important;
-    bottom: 24px !important;
-    right: 24px !important;
-    z-index: 2147483647 !important;
-    max-width: 370px !important;
-    background: var(--sy-surface) !important;
-    color: var(--sy-text) !important;
-    border: 1px solid var(--sy-border) !important;
-    border-left: 5px solid var(--sy-accent) !important;
-    border-radius: 18px !important;
-    padding: 18px 20px !important;
-    box-shadow: 0 14px 36px rgba(16, 23, 21, 0.16) !important;
-    animation: sySlideUp 0.3s ease-out;
+#sholatyuk-root .sy-btn-primary.sy-btn-rgb .sy-btn-inner {
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--sy-accent);
+    color: #FAF7F0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+}
+
+#sholatyuk-root .sy-btn-primary.sy-btn-rgb:hover .sy-btn-inner {
+    background: var(--sy-accent-hover);
+}
+
+/* Secondary & Close Preview Button (Exact Same 46px Height) */
+#sholatyuk-root .sy-btn-secondary {
+    background: var(--sy-card-inner);
+    color: var(--sy-text);
+    border: 1.5px solid var(--sy-border);
+}
+
+#sholatyuk-root .sy-btn-secondary:hover {
+    border-color: var(--sy-accent);
+    background: var(--sy-accent-soft);
+}
+
+@keyframes syRgbSpin {
+    to {
+        --sy-rgb-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sholatyuk-root .sy-btn-primary.sy-btn-rgb {
+        animation: none;
+    }
 }
 
 @keyframes syFadeIn {
@@ -310,14 +363,32 @@
     }
 }
 
-@keyframes sySlideUp {
+@keyframes sySlideIn {
     from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(-10px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* Responsive Stack on Narrow Windows */
+@media (max-width: 820px) {
+    #sholatyuk-root .sy-split-wrap {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    #sholatyuk-root .sy-card {
+        min-height: auto;
+        width: 100%;
+    }
+
+    #sholatyuk-root .sy-poster-card {
+        max-height: 240px;
     }
 }
