@@ -13,7 +13,7 @@
 
 | Extension Popup (Schedule & GPS) | Twin Split-Card Prayer Overlay |
 | :---: | :---: |
-| <img src="preview/popup-preview.png" alt="SholatYuk Popup Schedule" width="320" /> | <img src="preview/overlay-preview.png" alt="SholatYuk Twin Split-Card Overlay" width="520" /> |
+| <img src="images/popup_preview.png" alt="SholatYuk Popup Schedule" width="320" /> | <img src="images/overlay_preview.png" alt="SholatYuk Twin Split-Card Overlay" width="520" /> |
 | *Warm Parchment UI with live countdown & automatic GPS detection* | *Symmetrical Twin Split-Card layout with reflection poster & 7-minute timer* |
 
 ---
@@ -83,6 +83,7 @@ sholatyuk/
 ## 📜 Changelog
 
 ### `[v0.1.7]` — Offline Adhan Fallback, Preview Mode Separation & Manifest Hardening
+
 * **Added:** Dual-source Adhan audio engine in `content.js` supporting online streams with automatic offline fallback to bundled `audio/azan.mp3` via `Blob URL` (bypassing strict site CSP restrictions).
 * **Added:** Silent **Preview Mode** (`isPreview: true`) when testing via the popup's **Prayer Screen** (`Layar Salat`) button, featuring a dedicated `Close Preview` button and zero Adhan audio playback.
 * **Added:** Official Landing Page ([sholatyuk.sigit.co.uk](https://sholatyuk.sigit.co.uk)) and GitHub repository links inside the popup's **About** view, plus updated `In the name of الله` footer credit.
@@ -90,10 +91,12 @@ sholatyuk/
 * **Improved:** Standardized all overlay action buttons to a uniform `46px` pill height with a rotating conic-gradient RGB outline on the primary **I Have Prayed** (`Sudah Salat`) button.
 
 ### `[v0.1.6]` — Twin Split-Card Overlay & Multi-Format Poster Loader
+
 * **Added:** Symmetrical Twin Split-Card fullscreen overlay displaying prayer reflection posters (`subuh`, `zuhur`, `ashar`, `maghrib`, `isya`) with automatic extension fallback (`.png` → `.jpg` → `.jpeg` → `.webp`).
 * **Added:** 5-minute pre-Adhan reminder overlay trigger alongside the 10-minute pre-Adhan corner banner.
 
 ### `[v0.1.5]` — Smart Meeting Guard & Bilingual Popup
+
 * **Added:** Automatic active meeting detection for Google Meet, Zoom, and Microsoft Teams.
 * **Added:** Indonesian (`ID`) and English (`EN`) localization, Dark Mode toggle, and reverse-geocoded GPS city detection.
 
