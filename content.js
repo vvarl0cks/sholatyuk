@@ -3,17 +3,24 @@
     if (window.__SHOLATYUK_LOADED__) return;
     window.__SHOLATYUK_LOADED__ = true;
 
-    const ADHAN_URLS = {
-        Fajr: 'https://cdn.aladhan.com/audio/adhans/a1.mp3',
-        Default: 'https://cdn.aladhan.com/audio/adhans/a2.mp3'
+    const ADHAN_ONLINE_SOURCES = {
+        Fajr: [
+            'https://cdn.aladhan.com/audio/adhans/a1.mp3',
+            'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/Adhan_-_Mecca.ogg/Adhan_-_Mecca.ogg.mp3'
+        ],
+        Default: [
+            'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/Adhan_-_Mecca.ogg/Adhan_-_Mecca.ogg.mp3',
+            'https://www.islamcan.com/audio/adhan/azan1.mp3',
+            'https://cdn.aladhan.com/audio/adhans/a2.mp3'
+        ]
     };
 
     const PRAYER_POSTERS = {
-        Fajr: ['images/subuh.png', 'images/subuh.jpg', 'images/subuh.webp'],
-        Dhuhr: ['images/zuhur.png', 'images/zuhur.jpg', 'images/zuhur.webp'],
-        Asr: ['images/ashar.png', 'images/ashar.jpg', 'images/ashar.webp'],
-        Maghrib: ['images/maghrib.png', 'images/maghrib.jpg', 'images/maghrib.webp'],
-        Isha: ['images/isya.png', 'images/isya.jpg', 'images/isya.webp']
+        Fajr: 'images/subuh',
+        Dhuhr: 'images/zuhur',
+        Asr: 'images/ashar',
+        Maghrib: 'images/maghrib',
+        Isha: 'images/isya'
     };
 
     const TEXT = {
@@ -31,6 +38,8 @@
             autoClose: 'tutup otomatis',
             adhanPlaying: 'Azan Berkumandang',
             adhanMuted: 'Azan Dibisukan',
+            adhanPreviewSilent: 'Preview (Tanpa Suara Azan)',
+            adhanClickToPlay: 'Klik untuk Putar Azan',
             verse: '“Sesungguhnya salat itu adalah fardhu yang ditentukan waktunya atas orang-orang yang beriman.” (QS. An-Nisa: 103)',
             prayedBtn: 'Sudah Salat',
             snoozeBtn: 'Tunda 5 Menit',
@@ -50,6 +59,8 @@
             autoClose: 'auto-close',
             adhanPlaying: 'Adhan Playing',
             adhanMuted: 'Adhan Muted',
+            adhanPreviewSilent: 'Preview Mode (Adhan Muted)',
+            adhanClickToPlay: 'Click to Play Adhan',
             verse: '“Indeed, prayer has been decreed upon the believers a decree of specified times.” (Quran 4:103)',
             prayedBtn: 'I Have Prayed',
             snoozeBtn: 'Snooze 5 Mins',
@@ -58,13 +69,19 @@
     };
 
     let activeAudio = null;
+    let activeAudioBlobUrl = null;
+    let unlockAudioHandler = null;
     let countdownTimer = null;
     let pausedVideos = [];
 
     function isInActiveMeeting() {
         const host = location.hostname;
         if (host.includes('meet.google.com')) {
-            return Boolean(document.querySelector('[data-call-ended="false"], [aria-label*="Leave call"], [aria-label*="Keluar dari panggilan"]'));
+            return Boolean(
+                document.querySelector(
+                    '[data-call-ended="false"], [aria-label*="Leave call"], [aria-label*="Keluar dari panggilan"]'
+                )
+            );
         }
         if (host.includes('zoom.us')) {
             return Boolean(document.querySelector('#wc-footer, .meeting-app'));
@@ -92,16 +109,133 @@
         pausedVideos = [];
     }
 
+    function stopAdhanAudio() {
+        if (unlockAudioHandler) {
+            ['pointerdown', 'keydown', 'touchstart'].forEach((evt) =>
+                window.removeEventListener(evt, unlockAudioHandler, true)
+            );
+            unlockAudioHandler = null;
+        }
+        if (activeAudio) {
+            try {
+                activeAudio.pause();
+                activeAudio.currentTime = 0;
+                activeAudio.src = '';
+            } catch (_) { }
+            activeAudio = null;
+        }
+        if (activeAudioBlobUrl) {
+            URL.revokeObjectURL(activeAudioBlobUrl);
+            activeAudioBlobUrl = null;
+        }
+    }
+
+    async function getOfflineAdhanBlobUrl() {
+        const localUrl = chrome.runtime.getURL('audio/azan.mp3');
+        const res = await fetch(localUrl);
+        if (!res.ok) throw new Error('Local audio/azan.mp3 not found');
+        const blob = await res.blob();
+        activeAudioBlobUrl = URL.createObjectURL(blob);
+        return activeAudioBlobUrl;
+    }
+
+    function tryPlayAudioSource(src, volume) {
+        return new Promise((resolve, reject) => {
+            const audio = new Audio();
+            audio.preload = 'auto';
+            audio.volume = volume;
+            audio.src = src;
+
+            const onError = () => {
+                reject(new Error('Audio failed to load: ' + src));
+            };
+
+            audio.addEventListener('error', onError, { once: true });
+
+            audio
+                .play()
+                .then(() => {
+                    audio.removeEventListener('error', onError);
+                    resolve(audio);
+                })
+                .catch((err) => {
+                    audio.removeEventListener('error', onError);
+                    // NotAllowedError means file loaded fine, only blocked by tab autoplay policy
+                    if (err && err.name === 'NotAllowedError') {
+                        resolve(audio);
+                    } else {
+                        reject(err);
+                    }
+                });
+        });
+    }
+
+    async function startAdhanPlayback({ prayer, volume, onStateChange }) {
+        stopAdhanAudio();
+        const targetVol = typeof volume === 'number' ? Math.max(0, Math.min(1, volume)) : 0.5;
+        const onlineCandidates = prayer === 'Fajr' ? ADHAN_ONLINE_SOURCES.Fajr : ADHAN_ONLINE_SOURCES.Default;
+        let audio = null;
+
+        // 1. Try online stream first when online
+        if (navigator.onLine) {
+            for (const url of onlineCandidates) {
+                try {
+                    audio = await tryPlayAudioSource(url, targetVol);
+                    break;
+                } catch (_) {
+                    // Try next URL or fall back to local offline file
+                }
+            }
+        }
+
+        // 2. Automatic offline fallback to bundled audio/azan.mp3 via Blob URL
+        if (!audio) {
+            try {
+                const offlineBlobUrl = await getOfflineAdhanBlobUrl();
+                audio = await tryPlayAudioSource(offlineBlobUrl, targetVol);
+            } catch (err) {
+                console.warn('[SholatYuk] Unable to play online or offline audio/azan.mp3:', err);
+                if (onStateChange) onStateChange('error');
+                return null;
+            }
+        }
+
+        activeAudio = audio;
+
+        if (audio.paused) {
+            if (onStateChange) onStateChange('blocked');
+            unlockAudioHandler = () => {
+                if (activeAudio && activeAudio.paused) {
+                    activeAudio
+                        .play()
+                        .then(() => {
+                            if (onStateChange) onStateChange('playing');
+                        })
+                        .catch(() => { });
+                }
+                if (unlockAudioHandler) {
+                    ['pointerdown', 'keydown', 'touchstart'].forEach((evt) =>
+                        window.removeEventListener(evt, unlockAudioHandler, true)
+                    );
+                    unlockAudioHandler = null;
+                }
+            };
+            ['pointerdown', 'keydown', 'touchstart'].forEach((evt) =>
+                window.addEventListener(evt, unlockAudioHandler, true)
+            );
+        } else if (onStateChange) {
+            onStateChange('playing');
+        }
+
+        return audio;
+    }
+
     function cleanupUI(restoreMedia = true) {
         if (countdownTimer) {
             clearInterval(countdownTimer);
             countdownTimer = null;
         }
-        if (activeAudio) {
-            activeAudio.pause();
-            activeAudio.src = '';
-            activeAudio = null;
-        }
+        stopAdhanAudio();
         const existing = document.getElementById('sholatyuk-root');
         if (existing) existing.remove();
         if (restoreMedia) resumePausedMedia();
@@ -133,21 +267,6 @@
         setTimeout(() => cleanupUI(false), 30000);
     }
 
-    function loadPosterWithFallback(imgEl, candidates) {
-        let idx = 0;
-        const tryNext = () => {
-            if (idx >= candidates.length) return;
-            const path = candidates[idx++];
-            try {
-                imgEl.src = chrome.runtime.getURL(path);
-            } catch (_) {
-                // Ignore if extension context was invalidated before tab refresh
-            }
-        };
-        imgEl.onerror = tryNext;
-        tryNext();
-    }
-
     function showFullPrayerOverlay({ prayer, time, settings, isPreview = false }) {
         if (!isPreview && isInActiveMeeting()) {
             showPreAdhanBanner({ prayer, time, minutesLeft: 0, settings });
@@ -160,7 +279,13 @@
         const lang = settings?.lang === 'en' ? 'en' : 'id';
         const t = TEXT[lang];
         const isDark = settings?.theme === 'dark';
-        const posterCandidates = PRAYER_POSTERS[prayer] || PRAYER_POSTERS.Dhuhr;
+        const posterBase = PRAYER_POSTERS[prayer] || PRAYER_POSTERS.Dhuhr;
+        const posterCandidates = [
+            chrome.runtime.getURL(`${posterBase}.png`),
+            chrome.runtime.getURL(`${posterBase}.jpg`),
+            chrome.runtime.getURL(`${posterBase}.jpeg`),
+            chrome.runtime.getURL(`${posterBase}.webp`)
+        ];
         const defaultVol = typeof settings?.adhanVolume === 'number' ? settings.adhanVolume : 0.5;
 
         const actionsHtml = isPreview
@@ -178,6 +303,19 @@
         </div>
       `;
 
+        const audioPillHtml = isPreview
+            ? `
+        <div class="sy-audio-pill">
+          <span class="sy-mute-btn" style="cursor:default;">🔇 <span>${t.adhanPreviewSilent}</span></span>
+        </div>
+      `
+            : `
+        <div class="sy-audio-pill">
+          <button class="sy-mute-btn" id="sy-mute-btn" type="button">🔊 <span id="sy-audio-label">${t.adhanPlaying}</span></button>
+          <input type="range" id="sy-vol-slider" class="sy-vol-slider" min="0" max="1" step="0.05" value="${defaultVol}" aria-label="Adhan volume" />
+        </div>
+      `;
+
         const host = document.createElement('div');
         host.id = 'sholatyuk-root';
         if (isDark) host.classList.add('sy-dark');
@@ -187,7 +325,7 @@
         <div class="sy-split-wrap">
           <!-- LEFT CARD: DEDICATED PRAYER POSTER -->
           <div class="sy-card sy-poster-card">
-            <img id="sy-poster-img" alt="${t[prayer]} Poster" class="sy-poster-img" />
+            <img id="sy-poster-img" src="${posterCandidates[0]}" alt="${t[prayer]} Poster" class="sy-poster-img" />
           </div>
 
           <!-- RIGHT CARD: PRAYER REMINDER & CONTROLS -->
@@ -207,10 +345,7 @@
               </div>
             </div>
 
-            <div class="sy-audio-pill">
-              <button class="sy-mute-btn" id="sy-mute-btn" type="button">🔊 <span id="sy-audio-label">${t.adhanPlaying}</span></button>
-              <input type="range" id="sy-vol-slider" class="sy-vol-slider" min="0" max="1" step="0.05" value="${defaultVol}" aria-label="Adhan volume" />
-            </div>
+            ${audioPillHtml}
 
             <blockquote class="sy-verse">${t.verse}</blockquote>
 
@@ -222,44 +357,76 @@
 
         document.documentElement.appendChild(host);
 
-        const posterImgEl = document.getElementById('sy-poster-img');
-        loadPosterWithFallback(posterImgEl, posterCandidates);
-
-        // Audio Adhan setup (Default 50% volume)
-        const audioSrc = prayer === 'Fajr' ? ADHAN_URLS.Fajr : ADHAN_URLS.Default;
-        activeAudio = new Audio(audioSrc);
-        activeAudio.volume = defaultVol;
-        activeAudio.play().catch(() => {
-            const label = document.getElementById('sy-audio-label');
-            if (label) label.textContent = lang === 'id' ? 'Klik untuk Putar Azan' : 'Click to Play Adhan';
-        });
-
-        const muteBtn = document.getElementById('sy-mute-btn');
-        const volSlider = document.getElementById('sy-vol-slider');
-        const audioLabel = document.getElementById('sy-audio-label');
-
-        muteBtn.onclick = () => {
-            if (!activeAudio) return;
-            if (activeAudio.paused) {
-                activeAudio.play().catch(() => { });
-                muteBtn.firstChild.textContent = '🔊 ';
-                audioLabel.textContent = t.adhanPlaying;
-            } else {
-                activeAudio.muted = !activeAudio.muted;
-                muteBtn.firstChild.textContent = activeAudio.muted ? '🔇 ' : '🔊 ';
-                audioLabel.textContent = activeAudio.muted ? t.adhanMuted : t.adhanPlaying;
+        // Fallback extension handler (.png -> .jpg -> .jpeg -> .webp)
+        const posterImg = document.getElementById('sy-poster-img');
+        let candidateIdx = 0;
+        posterImg.onerror = () => {
+            candidateIdx += 1;
+            if (candidateIdx < posterCandidates.length) {
+                posterImg.src = posterCandidates[candidateIdx];
             }
         };
 
-        volSlider.oninput = (e) => {
-            const v = Number(e.target.value);
-            if (activeAudio) {
-                activeAudio.volume = v;
-                activeAudio.muted = v === 0;
-            }
-            muteBtn.firstChild.textContent = v === 0 ? '🔇 ' : '🔊 ';
-            audioLabel.textContent = v === 0 ? t.adhanMuted : t.adhanPlaying;
-        };
+        // Only autoplay Adhan when triggered by real prayer schedule (!isPreview)
+        if (!isPreview) {
+            const muteBtn = document.getElementById('sy-mute-btn');
+            const volSlider = document.getElementById('sy-vol-slider');
+            const audioLabel = document.getElementById('sy-audio-label');
+
+            startAdhanPlayback({
+                prayer,
+                volume: defaultVol,
+                onStateChange: (state) => {
+                    if (!muteBtn || !audioLabel) return;
+                    if (state === 'playing') {
+                        muteBtn.firstChild.textContent = '🔊 ';
+                        audioLabel.textContent = t.adhanPlaying;
+                    } else if (state === 'blocked' || state === 'error') {
+                        muteBtn.firstChild.textContent = '🔇 ';
+                        audioLabel.textContent = t.adhanClickToPlay;
+                    }
+                }
+            });
+
+            muteBtn.onclick = () => {
+                if (!activeAudio) {
+                    startAdhanPlayback({
+                        prayer,
+                        volume: Number(volSlider.value) || defaultVol,
+                        onStateChange: (state) => {
+                            if (state === 'playing') {
+                                muteBtn.firstChild.textContent = '🔊 ';
+                                audioLabel.textContent = t.adhanPlaying;
+                            }
+                        }
+                    });
+                    return;
+                }
+
+                if (activeAudio.paused) {
+                    activeAudio.play().catch(() => { });
+                    muteBtn.firstChild.textContent = '🔊 ';
+                    audioLabel.textContent = t.adhanPlaying;
+                } else {
+                    activeAudio.muted = !activeAudio.muted;
+                    muteBtn.firstChild.textContent = activeAudio.muted ? '🔇 ' : '🔊 ';
+                    audioLabel.textContent = activeAudio.muted ? t.adhanMuted : t.adhanPlaying;
+                }
+            };
+
+            volSlider.oninput = (e) => {
+                const v = Number(e.target.value);
+                if (activeAudio) {
+                    activeAudio.volume = v;
+                    activeAudio.muted = v === 0;
+                    if (v > 0 && activeAudio.paused) {
+                        activeAudio.play().catch(() => { });
+                    }
+                }
+                muteBtn.firstChild.textContent = v === 0 ? '🔇 ' : '🔊 ';
+                audioLabel.textContent = v === 0 ? t.adhanMuted : t.adhanPlaying;
+            };
+        }
 
         // 7-Minute Countdown Timer (420 seconds)
         const totalSeconds = 420;
