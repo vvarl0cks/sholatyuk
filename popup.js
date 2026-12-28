@@ -1,4 +1,5 @@
-// popup.js — SholatYuk Popup Controller
+// popup.js — SholatYuk Side Panel / Popup Controller (v0.2.0)
+
 const I18N = {
     id: {
         Fajr: 'Subuh',
@@ -6,18 +7,22 @@ const I18N = {
         Asr: 'Ashar',
         Maghrib: 'Maghrib',
         Isha: 'Isya',
-        todayLabel: '🕌 Jadwal Salat Hari Ini',
-        gpsBtn: '📍 Deteksi Lokasi GPS',
-        gpsLoading: '⏳ Mencari koordinat...',
-        gpsUnsupported: '⚠️ Browser tidak mendukung deteksi GPS.',
-        gpsError: '⚠️ Izin lokasi ditolak / GPS perangkat tidak aktif.',
-        previewLabel: (name, time) => `Preview (${name} • ${time}):`,
+        hijriLabel: 'Hijriah',
+        gregLabel: 'Masehi',
+        upNext: 'Berikutnya',
+        upNextSmall: 'Selanjutnya',
+        scheduleTitle: 'Jadwal Salat',
         bannerBtn: 'Banner 10m',
         overlayBtn: 'Layar Salat',
+        navHome: 'Jadwal',
+        navAbout: 'Tentang',
+        navDark: 'Gelap',
+        navLight: 'Terang',
+        detectPrompt: 'Klik untuk deteksi lokasi kamu',
+        gpsLoading: 'Mencari lokasi...',
+        gpsUnsupported: '⚠️ Browser tidak mendukung deteksi GPS.',
+        gpsError: '⚠️ Izin lokasi ditolak / GPS perangkat mati.',
         openWebWarn: '⚠️ Buka tab website biasa (misal YouTube/Google) dulu.',
-        themeTitle: 'Ganti Tema',
-        langTitle: 'Bahasa Indonesia (Klik untuk English)',
-        aboutTitleBtn: 'Tentang SholatYuk',
         aboutTitle: 'Tentang SholatYuk',
         aboutDesc: 'Ekstensi browser ringan 100% offline-first untuk menjaga waktu salat di tengah aktivitas kerja dan browsing tanpa perlu akun atau server.',
         aboutLinks: [
@@ -34,30 +39,29 @@ const I18N = {
         ],
         aboutFeaturesTitle: 'Fitur Utama',
         aboutFeatures: [
-            '🕌 <strong>Jadwal Presisi Offline:</strong> Kalkulasi waktu salat standar Kemenag RI & deteksi GPS otomatis.',
-            '🔔 <strong>Pengingat 10 Menit Sebelum Azan:</strong> Banner lembut agar sempat menyimpan pekerjaan dan berwudhu.',
-            '🖼️ <strong>Layar Salat, Poster & Azan Otomatis:</strong> Overlay menenangkan dengan poster khusus tiap waktu salat, suara azan lembut (50%), auto-pause media, & timer 7 menit.',
-            '💻 <strong>Smart Meeting Guard:</strong> Otomatis mencegah layar terkunci saat rapat di Google Meet, Zoom, atau Teams.'
+            '🕌 <strong>Jadwal Presisi Offline:</strong> Kalkulasi Kemenag RI & deteksi GPS otomatis.',
+            '🔔 <strong>Pengingat 10 Menit:</strong> Banner lembut agar sempat menyimpan pekerjaan.',
+            '🖼️ <strong>Layar Salat & Azan Offline:</strong> Poster khusus, auto-pause media, & timer 7 menit.',
+            '💻 <strong>Smart Meeting Guard:</strong> Aman saat Google Meet, Zoom, atau Teams.'
         ],
         aboutAppsTitle: 'Aplikasi Terkait',
         sisterApps: [
             {
                 name: '📖 Al-Qur’an Digital',
-                desc: 'Baca & pelajari Al-Qur’an online dengan tampilan bersih — quran.sigit.co.uk',
+                desc: 'quran.sigit.co.uk',
                 url: 'https://quran.sigit.co.uk'
             },
             {
                 name: '✨ Asmaul Husna',
-                desc: '99 Nama Allah ﷻ interaktif & offline — asmaulhusna.sigit.co.uk',
+                desc: 'asmaulhusna.sigit.co.uk',
                 url: 'https://asmaulhusna.sigit.co.uk'
             },
             {
                 name: '🌙 Qadha Tracker',
-                desc: 'Pencatat & pengingat hutang puasa Ramadan — qadha.sigit.co.uk',
+                desc: 'qadha.sigit.co.uk',
                 url: 'https://qadha.sigit.co.uk'
             }
-        ],
-        backBtn: '← Kembali ke Jadwal'
+        ]
     },
     en: {
         Fajr: 'Fajr',
@@ -65,18 +69,22 @@ const I18N = {
         Asr: 'Asr',
         Maghrib: 'Maghrib',
         Isha: 'Isha',
-        todayLabel: '🕌 Today’s Prayer Schedule',
-        gpsBtn: '📍 Detect GPS Location',
-        gpsLoading: '⏳ Detecting coordinates...',
-        gpsUnsupported: '⚠️ Geolocation is not supported by this browser.',
-        gpsError: '⚠️ Location permission denied or device GPS is off.',
-        previewLabel: (name, time) => `Preview (${name} • ${time}):`,
+        hijriLabel: 'Hijri',
+        gregLabel: 'Gregorian',
+        upNext: 'Up next',
+        upNextSmall: 'Up next',
+        scheduleTitle: 'Prayer times',
         bannerBtn: '10m Banner',
         overlayBtn: 'Prayer Screen',
+        navHome: 'Home',
+        navAbout: 'About',
+        navDark: 'Dark',
+        navLight: 'Light',
+        detectPrompt: 'Click to detect your location',
+        gpsLoading: 'Locating...',
+        gpsUnsupported: '⚠️ Geolocation is not supported.',
+        gpsError: '⚠️ Location permission denied or GPS is off.',
         openWebWarn: '⚠️ Open a regular website tab (e.g. YouTube/Google) first.',
-        themeTitle: 'Toggle Theme',
-        langTitle: 'English (Click for Bahasa Indonesia)',
-        aboutTitleBtn: 'About SholatYuk',
         aboutTitle: 'About SholatYuk',
         aboutDesc: 'A lightweight, 100% zero-backend browser extension designed to help you pause work and honor daily prayer times effortlessly.',
         aboutLinks: [
@@ -93,50 +101,122 @@ const I18N = {
         ],
         aboutFeaturesTitle: 'Key Features',
         aboutFeatures: [
-            '🕌 <strong>Offline Prayer Calculation:</strong> Accurate prayer times with automatic GPS location detection.',
-            '🔔 <strong>10-Minute Pre-Adhan Nudge:</strong> Gentle corner banner to wrap up tasks and prepare for Wudu.',
-            '🖼️ <strong>Prayer Screen, Visuals & Soft Adhan:</strong> Calming overlay with dedicated prayer visuals, auto-playing Adhan (50%), media auto-pause, & 7-minute timer.',
-            '💻 <strong>Smart Meeting Guard:</strong> Automatically switches to a non-intrusive banner during Google Meet, Zoom, or Teams calls.'
+            '🕌 <strong>Offline Calculation:</strong> Accurate prayer times with automatic GPS detection.',
+            '🔔 <strong>10-Min Pre-Adhan Nudge:</strong> Gentle banner to prepare for Wudu.',
+            '🖼️ <strong>Prayer Screen & Offline Adhan:</strong> Visuals, auto-pause media, & 7-min timer.',
+            '💻 <strong>Smart Meeting Guard:</strong> Non-intrusive during Meet, Zoom, or Teams calls.'
         ],
         aboutAppsTitle: 'Sister Apps',
         sisterApps: [
             {
                 name: '📖 Digital Al-Qur’an',
-                desc: 'Clean, distraction-free online Qur’an reader — quran.sigit.co.uk',
+                desc: 'quran.sigit.co.uk',
                 url: 'https://quran.sigit.co.uk'
             },
             {
                 name: '✨ Asmaul Husna',
-                desc: '99 Names of Allah ﷻ, offline & interactive — asmaulhusna.sigit.co.uk',
+                desc: 'asmaulhusna.sigit.co.uk',
                 url: 'https://asmaulhusna.sigit.co.uk'
             },
             {
                 name: '🌙 Qadha Tracker',
-                desc: 'Simplify logging missed Ramadan fasts — qadha.sigit.co.uk',
+                desc: 'qadha.sigit.co.uk',
                 url: 'https://qadha.sigit.co.uk'
             }
-        ],
-        backBtn: '← Back to Schedule'
+        ]
     }
 };
 
-const FLAGS = {
-    id: `<svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.12);display:block;">
-         <rect width="20" height="7" fill="#CE1126"/>
-         <rect y="7" width="20" height="7" fill="#FFFFFF"/>
-       </svg>`,
-    en: `<svg width="20" height="14" viewBox="0 0 60 42" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.12);display:block;">
-         <rect width="60" height="42" fill="#012169"/>
-         <path d="M0,0 L60,42 M60,0 L0,42" stroke="#FFFFFF" stroke-width="8"/>
-         <path d="M0,0 L60,42 M60,0 L0,42" stroke="#C8102E" stroke-width="4"/>
-         <path d="M30,0 V42 M0,21 H60" stroke="#FFFFFF" stroke-width="14"/>
-         <path d="M30,0 V42 M0,21 H60" stroke="#C8102E" stroke-width="8"/>
-       </svg>`
+const OASIS_SCENES = {
+    Fajr: {
+        sky: ['#16263b', '#3e5c76', '#e6b88a'],
+        duneFar: ['#8a7c7d', '#5c5258'],
+        duneNear: ['#574c52', '#2d2930'],
+        water: ['#2f6b78', '#153442'],
+        sun: { x: 112, y: 102, opacity: 0.9, core: '#ffe2ad', halo: '#f5b878' },
+        moonOpacity: 0,
+        starsOpacity: 0.45
+    },
+    Dhuhr: {
+        sky: ['#1e6b52', '#5ca388', '#f3e5c3'],
+        duneFar: ['#d8b982', '#b89258'],
+        duneNear: ['#c69c60', '#8c6737'],
+        water: ['#38a68a', '#1b594a'],
+        sun: { x: 200, y: 50, opacity: 1, core: '#fff7d1', halo: '#ffe394' },
+        moonOpacity: 0,
+        starsOpacity: 0
+    },
+    Asr: {
+        sky: ['#2a6152', '#9fb389', '#f2cf8d'],
+        duneFar: ['#d1a668', '#a87d44'],
+        duneNear: ['#b58648', '#785227'],
+        water: ['#2d8a75', '#17493d'],
+        sun: { x: 274, y: 72, opacity: 1, core: '#ffebb0', halo: '#f7c46c' },
+        moonOpacity: 0,
+        starsOpacity: 0
+    },
+    Maghrib: {
+        sky: ['#2a3442', '#9e5948', '#f2a45a'],
+        duneFar: ['#8a5748', '#59352f'],
+        duneNear: ['#5e3830', '#331e1c'],
+        water: ['#8c5f4e', '#2f2930'],
+        sun: { x: 300, y: 108, opacity: 0.95, core: '#ffca7a', halo: '#f07b4f' },
+        moonOpacity: 0,
+        starsOpacity: 0.25
+    },
+    Isha: {
+        sky: ['#071216', '#0f2d2a', '#1c443b'],
+        duneFar: ['#1c3b36', '#102421'],
+        duneNear: ['#132b28', '#091715'],
+        water: ['#1b4d48', '#0c2422'],
+        sun: { x: 300, y: 130, opacity: 0, core: '#fff', halo: '#fff' },
+        moonOpacity: 1,
+        starsOpacity: 0.95
+    }
+};
+
+function updateOasisScene(prayerKey) {
+    const s = OASIS_SCENES[prayerKey] || OASIS_SCENES.Dhuhr;
+    const setAttr = (id, attr, val) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, val);
+    };
+    setAttr('sky-top', 'stop-color', s.sky[0]);
+    setAttr('sky-mid', 'stop-color', s.sky[1]);
+    setAttr('sky-bot', 'stop-color', s.sky[2]);
+    setAttr('dune-far-top', 'stop-color', s.duneFar[0]);
+    setAttr('dune-far-bot', 'stop-color', s.duneFar[1]);
+    setAttr('dune-near-top', 'stop-color', s.duneNear[0]);
+    setAttr('dune-near-bot', 'stop-color', s.duneNear[1]);
+    setAttr('water-top', 'stop-color', s.water[0]);
+    setAttr('water-bot', 'stop-color', s.water[1]);
+    setAttr('sun-group', 'transform', `translate(${s.sun.x}, ${s.sun.y})`);
+    setAttr('sun-group', 'opacity', s.sun.opacity);
+    setAttr('sun-core', 'fill', s.sun.core);
+    setAttr('sun-halo', 'fill', s.sun.halo);
+    setAttr('moon-group', 'opacity', s.moonOpacity);
+    setAttr('stars-group', 'opacity', s.starsOpacity);
+}
+
+// Crisp Islamicons-style inline SVGs per prayer time
+const PRAYER_ICONS = {
+    Fajr: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a4 4 0 0 0-4 4h8a4 4 0 0 0-4-4Z"/><path d="M12 5v2M6.3 7.3l1.4 1.4M17.7 7.3l-1.4 1.4M3 17h18M7 20h10"/></svg>`,
+    Dhuhr: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    Asr: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a4 4 0 0 0-4 4h8a4 4 0 0 0-4-4Z"/><path d="M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6l-1.4 1.4M3 16h18"/><path d="M12 16v5"/></svg>`,
+    Maghrib: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a4 4 0 0 0-4 4h8a4 4 0 0 0-4-4Z"/><path d="M3 18h18M8 21h8M12 4v4M9.5 6.5L12 9l2.5-2.5"/></svg>`,
+    Isha: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/><path d="M17.5 6.5l.6 1.2 1.3.2-.9.9.2 1.3-1.2-.6-1.2.6.2-1.3-.9-.9 1.3-.2.6-1.2Z"/></svg>`
 };
 
 let settings = null;
-let nextPrayer = { key: 'Dhuhr', time: '12:06', diffMins: 0 };
 let isAboutOpen = false;
+let countdownTimerId = null;
+let activePrayerState = {
+    key: 'Dhuhr',
+    time: '12:08',
+    prevKey: 'Fajr',
+    targetEpochMs: 0,
+    startEpochMs: 0
+};
 
 async function init() {
     const data = await chrome.storage.local.get('settings');
@@ -147,9 +227,14 @@ async function init() {
         tz: 8,
         method: 'KEMENAG',
         lang: 'id',
-        theme: 'auto',
-        adhanVolume: 0.5
+        theme: 'dark',
+        adhanVolume: 0.5,
+        locationDetected: false
     };
+
+    if (typeof settings.locationDetected !== 'boolean') {
+        settings.locationDetected = false;
+    }
 
     if (settings.adhanVolume === 0.35 || typeof settings.adhanVolume !== 'number') {
         settings.adhanVolume = 0.5;
@@ -157,31 +242,86 @@ async function init() {
     }
 
     render();
+    startLiveCountdown();
 }
 
-function formatCountdown(mins, lang) {
-    const h = Math.floor(mins / 60);
-    const m = mins % 60;
-    if (lang === 'id') return h > 0 ? `-${h}j ${m}m` : `-${m}m`;
-    return h > 0 ? `in ${h}h ${m}m` : `in ${m}m`;
+function updateCalendarDates(lang) {
+    const now = new Date();
+    try {
+        const gregFmt = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+        });
+        document.getElementById('greg-date').textContent = gregFmt.format(now);
+
+        const hijriFmt = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID-u-ca-islamic' : 'en-US-u-ca-islamic', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+        document.getElementById('hijri-date').textContent = hijriFmt.format(now);
+    } catch (_) { }
+}
+
+function pad2(n) {
+    return String(Math.max(0, n)).padStart(2, '0');
+}
+
+function updateCountdownTick() {
+    const nowMs = Date.now();
+    const diffSec = Math.max(0, Math.floor((activePrayerState.targetEpochMs - nowMs) / 1000));
+    const h = Math.floor(diffSec / 3600);
+    const m = Math.floor((diffSec % 3600) / 60);
+    const s = diffSec % 60;
+    document.getElementById('live-countdown').textContent = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+
+    const totalSpan = Math.max(1, activePrayerState.targetEpochMs - activePrayerState.startEpochMs);
+    const elapsedSpan = Math.max(0, nowMs - activePrayerState.startEpochMs);
+    const pct = Math.max(4, Math.min(100, (elapsedSpan / totalSpan) * 100));
+    document.getElementById('progress-fill').style.width = `${pct.toFixed(1)}%`;
+
+    if (diffSec === 0) {
+        render();
+    }
+}
+
+function startLiveCountdown() {
+    if (countdownTimerId) clearInterval(countdownTimerId);
+    updateCountdownTick();
+    countdownTimerId = setInterval(updateCountdownTick, 1000);
 }
 
 function render() {
     const lang = settings.lang === 'en' ? 'en' : 'id';
     const t = I18N[lang];
+    const isLight = settings.theme === 'light';
 
-    const langBtn = document.getElementById('lang-toggle');
-    langBtn.innerHTML = FLAGS[lang];
-    langBtn.title = t.langTitle;
+    document.body.classList.toggle('light', isLight);
 
-    document.getElementById('theme-toggle').title = t.themeTitle;
-    document.getElementById('about-toggle').title = t.aboutTitleBtn;
-    document.getElementById('city-label').textContent = `${settings.city} (UTC+${settings.tz})`;
-    document.getElementById('today-date-label').textContent = t.todayLabel;
-    document.getElementById('gps-btn').textContent = t.gpsBtn;
+    // Top dates & labels
+    document.getElementById('hijri-label').textContent = t.hijriLabel;
+    document.getElementById('greg-label').textContent = t.gregLabel;
+    updateCalendarDates(lang);
+
+    // Show prompt if location has not been detected via GPS/IP yet
+    document.getElementById('city-label').textContent = settings.locationDetected
+        ? settings.city
+        : t.detectPrompt;
+
+    document.getElementById('up-next-label').textContent = t.upNext;
+    document.getElementById('schedule-title').textContent = t.scheduleTitle;
+    document.getElementById('method-meta').textContent = `Kemenag RI • UTC+${settings.tz}`;
     document.getElementById('test-pre').textContent = t.bannerBtn;
     document.getElementById('test-full').textContent = t.overlayBtn;
 
+    // Bottom navigation labels
+    document.getElementById('nav-home-label').textContent = t.navHome;
+    document.getElementById('nav-lang-label').textContent = lang.toUpperCase();
+    document.getElementById('nav-theme-label').textContent = isLight ? t.navLight : t.navDark;
+    document.getElementById('nav-about-label').textContent = t.navAbout;
+
+    // About view content
     document.getElementById('about-title').textContent = t.aboutTitle;
     document.getElementById('about-desc').textContent = t.aboutDesc;
 
@@ -209,50 +349,85 @@ function render() {
     </a>
   `).join('');
 
-    document.getElementById('back-btn').textContent = t.backBtn;
-
-    if (settings.theme === 'dark') document.body.classList.add('dark');
-    else document.body.classList.remove('dark');
-
+    // Compute today's schedule
     const now = new Date();
     const times = PrayerCalc.getTimes(now, settings.lat, settings.lng, settings.tz, settings.method);
-    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const entries = Object.entries(times);
 
-    let nextFound = false;
+    const prayerDates = entries.map(([key, timeStr]) => {
+        const [h, m] = timeStr.split(':').map(Number);
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
+        return { key, timeStr, dt };
+    });
+
+    let nextIdx = prayerDates.findIndex((p) => p.dt.getTime() > now.getTime());
+    if (nextIdx === -1) {
+        const [fh, fm] = times.Fajr.split(':').map(Number);
+        const tomorrowFajr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, fh, fm, 0, 0);
+        activePrayerState = {
+            key: 'Fajr',
+            time: times.Fajr,
+            prevKey: 'Isha',
+            startEpochMs: prayerDates[prayerDates.length - 1].dt.getTime(),
+            targetEpochMs: tomorrowFajr.getTime()
+        };
+    } else {
+        const curr = prayerDates[nextIdx];
+        const prev = nextIdx > 0
+            ? prayerDates[nextIdx - 1]
+            : {
+                key: 'Isha',
+                dt: new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 19, 30, 0, 0)
+            };
+        activePrayerState = {
+            key: curr.key,
+            time: curr.timeStr,
+            prevKey: prev.key,
+            startEpochMs: prev.dt.getTime(),
+            targetEpochMs: curr.dt.getTime()
+        };
+    }
+
+    document.getElementById('next-prayer-name').textContent = t[activePrayerState.key];
+    document.getElementById('next-prayer-time').textContent = activePrayerState.time;
+    document.getElementById('prev-prayer-label').textContent = t[activePrayerState.prevKey];
+    document.getElementById('next-prayer-label').textContent = t[activePrayerState.key];
+
+    // Update dynamic desert oasis sky & sun/moon scene based on current prayer period
+    updateOasisScene(activePrayerState.prevKey);
+
+    // Render glass prayer schedule list
     const listEl = document.getElementById('schedule-list');
     listEl.innerHTML = '';
 
-    for (const [key, timeStr] of Object.entries(times)) {
-        const [h, m] = timeStr.split(':').map(Number);
-        const totalMins = h * 60 + m;
-        const isNext = !nextFound && totalMins > nowMinutes;
-
-        if (isNext) {
-            nextFound = true;
-            nextPrayer = { key, time: timeStr, diffMins: totalMins - nowMinutes };
-        }
-
+    prayerDates.forEach((p, idx) => {
+        const isNext = idx === nextIdx;
         const li = document.createElement('li');
-        li.className = `schedule-item ${isNext ? 'next' : ''}`;
-        const badge = isNext
-            ? ` <small style="color:var(--accent);font-weight:600;margin-left:4px;">(${formatCountdown(totalMins - nowMinutes, lang)})</small>`
-            : '';
-        li.innerHTML = `<span>${t[key]}${badge}</span><span>${timeStr}</span>`;
+        li.className = `prayer-row ${isNext ? 'next' : ''}`;
+        li.innerHTML = `
+      <div class="prayer-left">
+        <div class="icon-box">${PRAYER_ICONS[p.key] || ''}</div>
+        <div>
+          <div class="prayer-name">${t[p.key]}</div>
+          ${isNext ? `<div class="prayer-sub">${t.upNextSmall}</div>` : ''}
+        </div>
+      </div>
+      <div class="prayer-right">
+        <span class="prayer-time">${p.timeStr}</span>
+        <span style="font-size:12px;opacity:${isNext ? '1' : '0.5'};">🔔</span>
+      </div>
+    `;
         listEl.appendChild(li);
-    }
+    });
 
-    if (!nextFound) {
-        const [fh, fm] = times.Fajr.split(':').map(Number);
-        nextPrayer = { key: 'Fajr', time: times.Fajr, diffMins: (1440 - nowMinutes) + (fh * 60 + fm) };
-    }
-
-    document.getElementById('preview-label').textContent = t.previewLabel(t[nextPrayer.key], nextPrayer.time);
+    updateCountdownTick();
 }
 
 function toggleAboutView(forceState) {
     isAboutOpen = typeof forceState === 'boolean' ? forceState : !isAboutOpen;
     document.getElementById('main-view').classList.toggle('hidden', isAboutOpen);
     document.getElementById('about-view').classList.toggle('hidden', !isAboutOpen);
+    document.getElementById('tab-home').classList.toggle('active', !isAboutOpen);
     document.getElementById('about-toggle').classList.toggle('active', isAboutOpen);
 }
 
@@ -270,26 +445,27 @@ async function triggerOnActiveTab(mode) {
         type: 'TRIGGER_PRAYER',
         mode,
         isPreview: true,
-        prayer: nextPrayer.key,
-        time: nextPrayer.time,
+        prayer: activePrayerState.key,
+        time: activePrayerState.time,
         minutesLeft: 10,
         settings
     };
 
     try {
         await chrome.tabs.sendMessage(tab.id, payload);
-        window.close();
     } catch (_) {
         try {
             await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['content.css'] });
             await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
             await chrome.tabs.sendMessage(tab.id, payload);
-            window.close();
         } catch (err) {
             statusEl.textContent = `Error: ${err.message}`;
         }
     }
 }
+
+document.getElementById('tab-home').onclick = () => toggleAboutView(false);
+document.getElementById('about-toggle').onclick = () => toggleAboutView();
 
 document.getElementById('lang-toggle').onclick = async () => {
     settings.lang = settings.lang === 'id' ? 'en' : 'id';
@@ -298,25 +474,50 @@ document.getElementById('lang-toggle').onclick = async () => {
 };
 
 document.getElementById('theme-toggle').onclick = async () => {
-    settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+    settings.theme = settings.theme === 'light' ? 'dark' : 'light';
     await chrome.storage.local.set({ settings });
     render();
 };
 
-document.getElementById('about-toggle').onclick = () => toggleAboutView();
-document.getElementById('back-btn').onclick = () => toggleAboutView(false);
-
 document.getElementById('gps-btn').onclick = () => {
     const lang = settings.lang === 'en' ? 'en' : 'id';
     const t = I18N[lang];
-    const gpsBtn = document.getElementById('gps-btn');
+    const cityLabel = document.getElementById('city-label');
     const statusEl = document.getElementById('status-msg');
     statusEl.textContent = '';
-    gpsBtn.textContent = t.gpsLoading;
+    cityLabel.textContent = t.gpsLoading;
+
+    const fallbackByIp = async () => {
+        try {
+            const res = await fetch('https://ipwho.is/');
+            if (res.ok) {
+                const ipData = await res.json();
+                if (ipData && ipData.success !== false && ipData.latitude && ipData.longitude) {
+                    settings.lat = Number(Number(ipData.latitude).toFixed(4));
+                    settings.lng = Number(Number(ipData.longitude).toFixed(4));
+                    settings.tz = -new Date().getTimezoneOffset() / 60;
+                    settings.city = ipData.city || settings.city || 'Samarinda';
+                    settings.locationDetected = true;
+                    await chrome.storage.local.set({ settings });
+                    statusEl.textContent = lang === 'id'
+                        ? `ℹ️ GPS mati — terdeteksi via IP (${settings.city}).`
+                        : `ℹ️ GPS off — detected via IP (${settings.city}).`;
+                    render();
+                    return;
+                }
+            }
+        } catch (_) {
+            // Lanjut ke fallback default jika offline
+        }
+
+        settings.locationDetected = true;
+        await chrome.storage.local.set({ settings });
+        statusEl.textContent = t.gpsError;
+        render();
+    };
 
     if (!navigator.geolocation) {
-        statusEl.textContent = t.gpsUnsupported;
-        render();
+        fallbackByIp();
         return;
     }
 
@@ -325,6 +526,7 @@ document.getElementById('gps-btn').onclick = () => {
         settings.lng = Number(pos.coords.longitude.toFixed(4));
         settings.tz = -new Date().getTimezoneOffset() / 60;
         settings.city = `${settings.lat}, ${settings.lng}`;
+        settings.locationDetected = true;
 
         try {
             const res = await fetch(
@@ -344,8 +546,7 @@ document.getElementById('gps-btn').onclick = () => {
         await chrome.storage.local.set({ settings });
         render();
     }, () => {
-        statusEl.textContent = t.gpsError;
-        render();
+        fallbackByIp();
     }, { enableHighAccuracy: false, timeout: 10000 });
 };
 

@@ -11,23 +11,25 @@
 
 ## 🖼️ App Preview & Screenshots
 
-| Extension Popup (Schedule & GPS) | Twin Split-Card Prayer Overlay |
+| Extension Side Panel (Oasis & Glass UI) | Twin Split-Card Prayer Overlay |
 | :---: | :---: |
-| <img src="images/popup_preview.png" alt="SholatYuk Popup Schedule" width="320" /> | <img src="images/overlay_preview.png" alt="SholatYuk Twin Split-Card Overlay" width="520" /> |
-| *Warm Parchment UI with live countdown & automatic GPS detection* | *Symmetrical Twin Split-Card layout with reflection poster & 7-minute timer* |
+| ![SholatYuk Side Panel Preview](images/popup_preview.png) | ![SholatYuk Overlay Preview](images/overlay_preview.png) |
+| *Sticky Side Panel with dynamic desert oasis, Hijri/Gregorian dates, live countdown & breathable RGB location pill* | *Symmetrical Twin Split-Card layout with reflection poster & 7-minute timer* |
 
 ---
 
 ## ✨ Key Features
 
-* **🕌 Offline Prayer Schedule Engine (`Kemenag RI`):** Computes daily prayer times (*Fajr, Dhuhr, Asr, Maghrib, Isha*) locally using astronomical formulas (`praytime.js`) with automatic GPS coordinate, city name, and UTC timezone detection.
+* **🪟 Sticky Side Panel Experience:** Opens as a persistent right-hand Side Panel (`sidePanel` API) so prayer times and live countdown stay visible alongside your active tabs without auto-closing.
+* **🏜️ Dynamic Desert Oasis Hero (Full Edge-to-Edge):** Smooth full-bleed desert oasis backdrop whose sky gradient, sun position, crescent moon, and stars dynamically adapt to the current prayer period (*Subuh, Dzuhur, Ashar, Maghrib, Isya*).
+* **🪟 Glassmorphism UI & Bilingual Support (`ID` / `EN`):** Calming Midnight Emerald Dark Mode & Warm Parchment Light Mode with glass cards, Hijriah/Masehi date pills, Islamicons-style crisp prayer icons, and a floating bottom navigation bar.
+* **📍 Smart GPS + Automatic IP Fallback:** Automatically detects your city and coordinates via device GPS—and gracefully falls back to IP-based location (`ipwho.is`) when PC location services are turned off, highlighted by a breathable RGB location pill.
+* **🕌 Offline Prayer Schedule Engine (`Kemenag RI`):** Computes daily prayer times (*Fajr, Dhuhr, Asr, Maghrib, Isha*) locally using astronomical formulas (`praytime.js`).
 * **🔔 Multi-Stage Pre-Adhan Alerts:**
   * **10 Minutes Before Adhan:** Subtle corner banner reminding you to wrap up tasks and prepare for Wudu.
   * **5 Minutes Before & Exact Adhan Time:** Fullscreen **Twin Split-Card Overlay** featuring a dedicated reflection poster on the left and a 7-minute circular countdown timer on the right.
-* **🔊 Soft Adhan & Offline Audio Fallback:** Automatically plays a soothing Adhan (`50%` default volume) at real prayer times with automatic fallback to bundled local `audio/azan.mp3` via `Blob URL` (bypassing strict website CSPs), while staying completely silent in **Preview Mode**.
-* **⏯️ Media Auto-Pause & Resume:** Automatically pauses playing YouTube videos or web audio when the prayer screen opens and resumes playback once dismissed.
-* **💻 Smart Meeting Guard:** Automatically detects active calls on **Google Meet**, **Zoom**, and **Microsoft Teams**, downgrading the fullscreen overlay into a non-intrusive corner banner so meetings are never interrupted.
-* **🎨 Warm Parchment & Midnight Dark Themes + Bilingual UI (`ID` / `EN`):** Built with a calming `#FAF7F0` Warm Parchment & `#1E6B52` Emerald palette, dark mode toggle, and instant Indonesian/English switching.
+* **🔊 Soft Adhan & Offline Audio Fallback:** Automatically plays a soothing Adhan (`50%` default volume) at real prayer times with automatic fallback to bundled local `audio/azan.mp3` via `Blob URL`, while staying completely silent in **Preview Mode**.
+* **⏯️ Media Auto-Pause & Smart Meeting Guard:** Automatically pauses playing YouTube videos/audio during prayer time and downgrades the fullscreen overlay to a quiet banner during active **Google Meet**, **Zoom**, and **Microsoft Teams** calls.
 
 ---
 
@@ -35,17 +37,16 @@
 
 ```text
 sholatyuk/
-├── manifest.json       # Manifest V3 configuration (Chromium & Firefox Gecko)
-├── background.js       # Service worker for 1-minute prayer schedule & snooze alarms
+├── manifest.json       # Manifest V3 configuration (Side Panel, Chromium & Firefox)
+├── background.js       # Service worker for prayer schedule, Side Panel & snooze alarms
 ├── praytime.js         # Offline astronomical prayer time calculator (Kemenag RI)
-├── popup.html          # Extension popup UI (Schedule & About views)
-├── popup.css           # Warm Parchment & Midnight Dark styles for popup
-├── popup.js            # Popup controller, GPS detection, & preview triggers
-├── content.js          # In-page banner, Twin Split-Card overlay, & dual-source Adhan engine
-├── content.css         # Overlay layout, poster card, & rotating RGB pill border styles
+├── popup.html          # Side Panel / Popup UI (Oasis Hero, Schedule & About views)
+├── popup.css           # Glassmorphism Dark & Light themes + breathable RGB pill CSS
+├── popup.js            # Controller, Hijri/Gregorian dates, live countdown & GPS/IP fallback
+├── content.js          # In-page banner, Twin Split-Card overlay & dual-source Adhan engine
+├── content.css         # Overlay layout, poster card & rotating RGB pill border styles
 ├── icons/              # Extension toolbar icons (16px, 48px, 128px)
 ├── images/             # Dedicated reflection posters (subuh, zuhur, ashar, maghrib, isya)
-├── preview/            # README preview screenshots (popup-preview.png, overlay-preview.png)
 └── audio/
     └── azan.mp3        # Offline fallback Adhan audio file
 ```
@@ -60,13 +61,13 @@ sholatyuk/
    * **Opera / Opera GX:** `opera://extensions`
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the `sholatyuk` folder containing `manifest.json`.
-5. Pin **SholatYuk** to your toolbar, open the popup, and click **Detect GPS Location** (`Deteksi Lokasi GPS`).
+5. Pin **SholatYuk** to your toolbar, click the icon to open the sticky Side Panel, and click the location pill to sync your local schedule.
 
 ---
 
 ## 🛡️ Privacy Policy
 
-* **Zero Data Collection:** SholatYuk does not collect, transmit, or store any browsing history, IP addresses, or personal data on external servers.
+* **Zero Data Collection:** SholatYuk does not collect, transmit, or store any browsing history or personal data on external servers.
 * **No Cookies:** The extension never sets or reads browser cookies.
 * **Local Storage Only:** Your coordinates, city name, language, and theme preferences remain strictly inside `chrome.storage.local` on your device.
 
@@ -82,21 +83,26 @@ sholatyuk/
 
 ## 📜 Changelog
 
-### `[v0.1.7]` — Offline Adhan Fallback, Preview Mode Separation & Manifest Hardening
+### `[v0.2.0]` — Glassmorphism Side Panel, Dynamic Oasis Hero & Poster Fix
+* **Added:** Sticky browser **Side Panel** integration (`sidePanel` permission & `setPanelBehavior`) so SholatYuk stays open alongside your tabs.
+* **Added:** Full edge-to-edge **Dynamic Desert Oasis** hero backdrop that shifts sky palette, sun position, crescent moon, and stars according to the current prayer time (*Subuh, Dzuhur, Ashar, Maghrib, Isya*).
+* **Added:** Glassmorphism UI redesign featuring Hijriah & Masehi date pills, live digital countdown (`HH:MM:SS`), prayer progress bar, Islamicons-style prayer icons, and a floating bottom navigation bar (**Jadwal / Bahasa / Tema / Tentang**).
+* **Added:** Breathable RGB border animation on the location pill with prompt text (`"Klik untuk deteksi lokasi kamu"`) before detection and automatic **IP-based location fallback (`ipwho.is`)** when PC GPS is disabled.
+* **Added:** Small GitHub icon link to [@vvarl0cks](https://github.com/vvarl0cks) below the *Bismillah* footer inside the **About** view.
+* **Fixed:** Restored `"images/*"` wildcard in `manifest.json` (`web_accessible_resources`) and native `<img>` fallback loading in `content.js` so all reflection posters (`subuh.png`, `zuhur.png`, `ashar.png`, `maghrib.png`, `isya.jpg`) render reliably without CORS/CSP errors.
+* **Fixed:** Restored complete `TEXT` dictionary and template syntax in `content.js` to resolve `Receiving end does not exist` connection errors during preview triggers.
 
-* **Added:** Dual-source Adhan audio engine in `content.js` supporting online streams with automatic offline fallback to bundled `audio/azan.mp3` via `Blob URL` (bypassing strict site CSP restrictions).
-* **Added:** Silent **Preview Mode** (`isPreview: true`) when testing via the popup's **Prayer Screen** (`Layar Salat`) button, featuring a dedicated `Close Preview` button and zero Adhan audio playback.
-* **Added:** Official Landing Page ([sholatyuk.sigit.co.uk](https://sholatyuk.sigit.co.uk)) and GitHub repository links inside the popup's **About** view, plus updated `In the name of الله` footer credit.
-* **Fixed:** Restored extension toolbar `icons` (`16`, `48`, `128`) in `manifest.json`, added `audio/azan.mp3` and `images/*` to `web_accessible_resources`, and wrapped `importScripts('praytime.js')` in a safe `try/catch` guard in `background.js`.
-* **Improved:** Standardized all overlay action buttons to a uniform `46px` pill height with a rotating conic-gradient RGB outline on the primary **I Have Prayed** (`Sudah Salat`) button.
+### `[v0.1.7]` — Offline Adhan Fallback, Preview Mode Separation & Manifest Hardening
+* **Added:** Dual-source Adhan audio engine supporting online streams with automatic offline fallback to bundled `audio/azan.mp3` via `Blob URL`.
+* **Added:** Silent **Preview Mode** (`isPreview: true`) for testing **Prayer Screen** without playing Adhan audio.
+* **Added:** Official Landing Page ([sholatyuk.sigit.co.uk](https://sholatyuk.sigit.co.uk)) and GitHub repository links inside the **About** view.
+* **Fixed:** Restored extension toolbar `icons` (`16`, `48`, `128`) in `manifest.json` and wrapped `importScripts('praytime.js')` in a safe `try/catch` guard in `background.js`.
 
 ### `[v0.1.6]` — Twin Split-Card Overlay & Multi-Format Poster Loader
-
-* **Added:** Symmetrical Twin Split-Card fullscreen overlay displaying prayer reflection posters (`subuh`, `zuhur`, `ashar`, `maghrib`, `isya`) with automatic extension fallback (`.png` → `.jpg` → `.jpeg` → `.webp`).
+* **Added:** Symmetrical Twin Split-Card fullscreen overlay displaying prayer reflection posters with automatic extension fallback (`.png` → `.jpg` → `.jpeg` → `.webp`).
 * **Added:** 5-minute pre-Adhan reminder overlay trigger alongside the 10-minute pre-Adhan corner banner.
 
 ### `[v0.1.5]` — Smart Meeting Guard & Bilingual Popup
-
 * **Added:** Automatic active meeting detection for Google Meet, Zoom, and Microsoft Teams.
 * **Added:** Indonesian (`ID`) and English (`EN`) localization, Dark Mode toggle, and reverse-geocoded GPS city detection.
 

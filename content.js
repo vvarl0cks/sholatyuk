@@ -3,6 +3,51 @@
     if (window.__SHOLATYUK_LOADED__) return;
     window.__SHOLATYUK_LOADED__ = true;
 
+    const TEXT = {
+        id: {
+            badge: 'SHOLATYUK • WAKTU SALAT',
+            previewBadge: 'SHOLATYUK • MODE PREVIEW',
+            Fajr: 'Subuh',
+            Dhuhr: 'Dzuhur',
+            Asr: 'Ashar',
+            Maghrib: 'Maghrib',
+            Isha: 'Isya',
+            preTitle: (name, mins) => `${mins} Menit Menuju ${name}`,
+            preSub: 'Segera simpan pekerjaan dan bersiap untuk berwudhu.',
+            fullTitle: (name) => `Saatnya Salat ${name}`,
+            autoClose: 'tutup otomatis',
+            verse: '“Sesungguhnya salat itu adalah fardhu yang ditentukan waktunya atas orang-orang yang beriman.” (QS. An-Nisa: 103)',
+            prayedBtn: 'Sudah Salat',
+            snoozeBtn: 'Tunda 5 Menit',
+            closePreviewBtn: 'Tutup Preview',
+            adhanPlaying: 'Azan Diputar',
+            adhanMuted: 'Azan Senyap',
+            adhanClickToPlay: 'Klik untuk Putar Azan',
+            adhanPreviewSilent: 'Mode Preview (Azan Senyap)'
+        },
+        en: {
+            badge: 'SHOLATYUK • PRAYER TIME',
+            previewBadge: 'SHOLATYUK • PREVIEW MODE',
+            Fajr: 'Fajr',
+            Dhuhr: 'Dhuhr',
+            Asr: 'Asr',
+            Maghrib: 'Maghrib',
+            Isha: 'Isha',
+            preTitle: (name, mins) => `${mins} Mins Until ${name}`,
+            preSub: 'Save your progress and prepare for Wudu.',
+            fullTitle: (name) => `It is Time for ${name}`,
+            autoClose: 'auto-close',
+            verse: '“Indeed, prayer has been decreed upon the believers a decree of specified times.” (Quran 4:103)',
+            prayedBtn: 'I Have Prayed',
+            snoozeBtn: 'Snooze 5 Mins',
+            closePreviewBtn: 'Close Preview',
+            adhanPlaying: 'Playing Adhan',
+            adhanMuted: 'Adhan Muted',
+            adhanClickToPlay: 'Click to Play Adhan',
+            adhanPreviewSilent: 'Preview Mode (Adhan Muted)'
+        }
+    };
+
     const ADHAN_ONLINE_SOURCES = {
         Fajr: [
             'https://cdn.aladhan.com/audio/adhans/a1.mp3',
@@ -16,55 +61,27 @@
     };
 
     const PRAYER_POSTERS = {
-        Fajr: 'images/subuh',
-        Dhuhr: 'images/zuhur',
-        Asr: 'images/ashar',
-        Maghrib: 'images/maghrib',
-        Isha: 'images/isya'
+        Fajr: ['images/subuh'],
+        Dhuhr: ['images/zuhur', 'images/dzuhur'],
+        Asr: ['images/ashar'],
+        Maghrib: ['images/maghrib'],
+        Isha: ['images/isya']
     };
 
-    const TEXT = {
+    const FALLBACK_QUOTES = {
         id: {
-            Fajr: 'Subuh',
-            Dhuhr: 'Dzuhur',
-            Asr: 'Ashar',
-            Maghrib: 'Maghrib',
-            Isha: 'Isya',
-            badge: 'SHOLATYUK • WAKTU SALAT',
-            previewBadge: 'SHOLATYUK • MODE PREVIEW',
-            preTitle: (p, m) => `${m} Menit Menuju ${p}`,
-            preSub: 'Segera simpan pekerjaan dan bersiap untuk berwudhu.',
-            fullTitle: (p) => `Saatnya Salat ${p}`,
-            autoClose: 'tutup otomatis',
-            adhanPlaying: 'Azan Berkumandang',
-            adhanMuted: 'Azan Dibisukan',
-            adhanPreviewSilent: 'Preview (Tanpa Suara Azan)',
-            adhanClickToPlay: 'Klik untuk Putar Azan',
-            verse: '“Sesungguhnya salat itu adalah fardhu yang ditentukan waktunya atas orang-orang yang beriman.” (QS. An-Nisa: 103)',
-            prayedBtn: 'Sudah Salat',
-            snoozeBtn: 'Tunda 5 Menit',
-            closePreviewBtn: 'Tutup Preview'
+            Fajr: '“Dua rakaat fajar (salat sunnah subuh) lebih baik daripada dunia dan seisinya.”',
+            Dhuhr: '“Tinggalkan bekas terbaikmu di dunia ini sebelum engkau menempuh perjalanan jauh.”',
+            Asr: '“Dunia itu semakin dikejar, semakin tidak ada habisnya. Berhentilah sejenak untuk menghadap-Nya.”',
+            Maghrib: '“Ketika di akhirat kelak seorang hamba mendapati amal yang menyelamatkannya, itulah salat yang dijaga waktunya.”',
+            Isha: '“Waktu kita di dunia hanya sebentar; sempurnakan penutup harimu dengan sujud yang tenang.”'
         },
         en: {
-            Fajr: 'Fajr',
-            Dhuhr: 'Dhuhr',
-            Asr: 'Asr',
-            Maghrib: 'Maghrib',
-            Isha: 'Isha',
-            badge: 'SHOLATYUK • TIME FOR PRAYER',
-            previewBadge: 'SHOLATYUK • PREVIEW MODE',
-            preTitle: (p, m) => `${m} Mins Until ${p}`,
-            preSub: 'Save your progress and prepare for Wudu.',
-            fullTitle: (p) => `It is Time for ${p}`,
-            autoClose: 'auto-close',
-            adhanPlaying: 'Adhan Playing',
-            adhanMuted: 'Adhan Muted',
-            adhanPreviewSilent: 'Preview Mode (Adhan Muted)',
-            adhanClickToPlay: 'Click to Play Adhan',
-            verse: '“Indeed, prayer has been decreed upon the believers a decree of specified times.” (Quran 4:103)',
-            prayedBtn: 'I Have Prayed',
-            snoozeBtn: 'Snooze 5 Mins',
-            closePreviewBtn: 'Close Preview'
+            Fajr: '“The two rak‘ahs of Fajr are better than the world and everything in it.”',
+            Dhuhr: '“Leave your finest mark in this world before embarking on your long journey.”',
+            Asr: '“The more you chase the world, the more endless it becomes. Pause a moment to stand before Him.”',
+            Maghrib: '“On the Day of Judgment, the deed that saves a servant first is prayer guarded on time.”',
+            Isha: '“Our time in this world is brief; complete the close of your day with peaceful prostration.”'
         }
     };
 
@@ -160,7 +177,6 @@
                 })
                 .catch((err) => {
                     audio.removeEventListener('error', onError);
-                    // NotAllowedError means file loaded fine, only blocked by tab autoplay policy
                     if (err && err.name === 'NotAllowedError') {
                         resolve(audio);
                     } else {
@@ -176,19 +192,15 @@
         const onlineCandidates = prayer === 'Fajr' ? ADHAN_ONLINE_SOURCES.Fajr : ADHAN_ONLINE_SOURCES.Default;
         let audio = null;
 
-        // 1. Try online stream first when online
         if (navigator.onLine) {
             for (const url of onlineCandidates) {
                 try {
                     audio = await tryPlayAudioSource(url, targetVol);
                     break;
-                } catch (_) {
-                    // Try next URL or fall back to local offline file
-                }
+                } catch (_) { }
             }
         }
 
-        // 2. Automatic offline fallback to bundled audio/azan.mp3 via Blob URL
         if (!audio) {
             try {
                 const offlineBlobUrl = await getOfflineAdhanBlobUrl();
@@ -279,13 +291,16 @@
         const lang = settings?.lang === 'en' ? 'en' : 'id';
         const t = TEXT[lang];
         const isDark = settings?.theme === 'dark';
-        const posterBase = PRAYER_POSTERS[prayer] || PRAYER_POSTERS.Dhuhr;
-        const posterCandidates = [
-            chrome.runtime.getURL(`${posterBase}.png`),
-            chrome.runtime.getURL(`${posterBase}.jpg`),
-            chrome.runtime.getURL(`${posterBase}.jpeg`),
-            chrome.runtime.getURL(`${posterBase}.webp`)
-        ];
+        const posterBases = PRAYER_POSTERS[prayer] || PRAYER_POSTERS.Dhuhr;
+        const posterCandidates = [];
+        for (const base of posterBases) {
+            posterCandidates.push(
+                chrome.runtime.getURL(`${base}.png`),
+                chrome.runtime.getURL(`${base}.jpg`),
+                chrome.runtime.getURL(`${base}.jpeg`),
+                chrome.runtime.getURL(`${base}.webp`)
+            );
+        }
         const defaultVol = typeof settings?.adhanVolume === 'number' ? settings.adhanVolume : 0.5;
 
         const actionsHtml = isPreview
@@ -346,9 +361,7 @@
             </div>
 
             ${audioPillHtml}
-
-            <blockquote class="sy-verse">${t.verse}</blockquote>
-
+            <p class="sy-verse">${t.verse}</p>
             ${actionsHtml}
           </div>
         </div>
@@ -357,15 +370,41 @@
 
         document.documentElement.appendChild(host);
 
-        // Fallback extension handler (.png -> .jpg -> .jpeg -> .webp)
+        // Load poster via direct <img> tag (avoids strict page CORS/connect-src fetch blocks)
         const posterImg = document.getElementById('sy-poster-img');
-        let candidateIdx = 0;
-        posterImg.onerror = () => {
-            candidateIdx += 1;
-            if (candidateIdx < posterCandidates.length) {
-                posterImg.src = posterCandidates[candidateIdx];
-            }
-        };
+        const posterCard = posterImg ? posterImg.parentElement : null;
+
+        function loadPosterSafely() {
+            if (!posterImg || !posterCard) return;
+            let idx = 0;
+
+            const tryNext = () => {
+                if (idx >= posterCandidates.length) {
+                    // Hanya tampilkan kartu kutipan jika seluruh file gambar benar-benar gagal dimuat
+                    const quoteText = (FALLBACK_QUOTES[lang] && FALLBACK_QUOTES[lang][prayer]) || FALLBACK_QUOTES[lang].Dhuhr;
+                    posterCard.innerHTML = `
+            <div style="width:100%;height:100%;min-height:340px;border-radius:18px;background:linear-gradient(145deg,#1e6b52 0%,#123d30 60%,#0b241d 100%);color:#faf7f0;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e0b865;">SholatYuk • ${t[prayer]}</div>
+              <blockquote style="margin:24px 0;font-size:18px;font-weight:700;line-height:1.55;">${quoteText}</blockquote>
+              <div style="font-size:11px;opacity:0.7;border-top:1px solid rgba(255,255,255,0.16);padding-top:12px;">${time} • ${t[prayer]}</div>
+            </div>
+          `;
+                    return;
+                }
+                const nextUrl = posterCandidates[idx++];
+                posterImg.src = nextUrl;
+            };
+
+            posterImg.onerror = tryNext;
+            posterImg.onload = () => {
+                posterImg.onerror = null;
+            };
+            // Mulai dari kandidat pertama
+            idx = 1;
+            posterImg.src = posterCandidates[0];
+        }
+
+        loadPosterSafely();
 
         // Only autoplay Adhan when triggered by real prayer schedule (!isPreview)
         if (!isPreview) {

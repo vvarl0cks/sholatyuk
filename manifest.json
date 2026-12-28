@@ -1,49 +1,37 @@
 {
     "manifest_version": 3,
-    "name": "SholatYuk — Pengingat Salat & Fokus",
-    "version": "0.1.7",
-    "description": "Pengingat waktu salat 100% offline-first dengan auto-pause media, azan lembut, dan Smart Meeting Guard.",
+    "name": "SholatYuk — Prayer Reminder & Focus Guard",
+    "version": "0.2.0",
+    "description": "Pengingat waktu salat 100% offline-first dengan auto-pause media, azan lembut offline fallback, Side Panel, dan Smart Meeting Guard.",
+    "permissions": [
+        "alarms",
+        "geolocation",
+        "scripting",
+        "sidePanel",
+        "storage",
+        "tabs"
+    ],
+    "side_panel": {
+        "default_path": "popup.html"
+    },
+    "host_permissions": [
+        "<all_urls>"
+    ],
     "icons": {
         "16": "icons/icon-16.png",
         "48": "icons/icon-48.png",
         "128": "icons/icon-128.png"
     },
-    "permissions": [
-        "alarms",
-        "geolocation",
-        "scripting",
-        "storage",
-        "tabs"
-    ],
-    "host_permissions": [
-        "<all_urls>"
-    ],
-    "web_accessible_resources": [
-        {
-            "resources": [
-                "images/*",
-                "audio/azan.mp3"
-            ],
-            "matches": [
-                "<all_urls>"
-            ]
-        }
-    ],
-    "background": {
-        "service_worker": "background.js",
-        "scripts": [
-            "praytime.js",
-            "background.js"
-        ]
-    },
     "action": {
-        "default_popup": "popup.html",
         "default_title": "SholatYuk — Jadwal Salat",
         "default_icon": {
             "16": "icons/icon-16.png",
             "48": "icons/icon-48.png",
             "128": "icons/icon-128.png"
         }
+    },
+    "background": {
+        "service_worker": "background.js"
     },
     "content_scripts": [
         {
@@ -59,15 +47,15 @@
             "run_at": "document_idle"
         }
     ],
-    "browser_specific_settings": {
-        "gecko": {
-            "id": "sholatyuk@sigit.co.uk",
-            "strict_min_version": "140.0",
-            "data_collection_permissions": {
-                "required": [
-                    "none"
-                ]
-            }
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "images/*",
+                "audio/azan.mp3"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
         }
-    }
+    ]
 }

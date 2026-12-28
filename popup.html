@@ -3,90 +3,225 @@
 
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SholatYuk</title>
     <link rel="stylesheet" href="popup.css" />
 </head>
 
 <body>
-    <div class="app">
-        <header class="top-bar">
-            <div>
-                <strong class="brand">SholatYuk</strong>
-                <span class="city" id="city-label">Samarinda (UTC+8)</span>
+    <div class="popup-shell">
+        <!-- HERO OASIS BACKDROP (FULL EDGE-TO-EDGE) -->
+        <div class="hero-bg">
+            <svg class="hero-svg" id="oasis-svg" viewBox="0 0 400 180" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop id="sky-top" offset="0%" stop-color="#1e6b52" />
+                        <stop id="sky-mid" offset="52%" stop-color="#5ca388" />
+                        <stop id="sky-bot" offset="100%" stop-color="#f3e5c3" />
+                    </linearGradient>
+                    <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1">
+                        <stop id="dune-far-top" offset="0%" stop-color="#d8b982" />
+                        <stop id="dune-far-bot" offset="100%" stop-color="#b89258" />
+                    </linearGradient>
+                    <linearGradient id="duneNear" x1="0" y1="0" x2="0" y2="1">
+                        <stop id="dune-near-top" offset="0%" stop-color="#c69c60" />
+                        <stop id="dune-near-bot" offset="100%" stop-color="#8c6737" />
+                    </linearGradient>
+                    <linearGradient id="oasisWater" x1="0" y1="0" x2="0" y2="1">
+                        <stop id="water-top" offset="0%" stop-color="#38a68a" />
+                        <stop id="water-bot" offset="100%" stop-color="#1b594a" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Full-bleed Sky -->
+                <rect x="0" y="0" width="400" height="180" fill="url(#skyGrad)" />
+
+                <!-- Night Stars (visible on Isha / Fajr) -->
+                <g id="stars-group" opacity="0">
+                    <circle cx="52" cy="36" r="1.4" fill="#fff7dd" />
+                    <circle cx="96" cy="24" r="1.1" fill="#fff7dd" />
+                    <circle cx="154" cy="42" r="1.5" fill="#fff7dd" />
+                    <circle cx="242" cy="28" r="1.3" fill="#fff7dd" />
+                    <circle cx="305" cy="44" r="1.6" fill="#fff7dd" />
+                    <circle cx="348" cy="26" r="1.1" fill="#fff7dd" />
+                    <circle cx="195" cy="20" r="1.2" fill="#fff7dd" />
+                </g>
+
+                <!-- Dynamic Sun & Halo -->
+                <g id="sun-group" transform="translate(200, 50)">
+                    <circle cx="0" cy="0" r="34" id="sun-halo" fill="#ffe394" opacity="0.28" />
+                    <circle cx="0" cy="0" r="16" id="sun-core" fill="#fff7d1" />
+                </g>
+
+                <!-- Dynamic Crescent Moon (visible on Isha) -->
+                <g id="moon-group" opacity="0" transform="translate(250, 48)">
+                    <circle cx="0" cy="0" r="24" fill="#e0f2e9" opacity="0.16" />
+                    <path d="M-2,-15 A14,14 0 1,0 13,6 A11,11 0 1,1 -2,-15 Z" fill="#f7eed1" />
+                </g>
+
+                <!-- Far Rolling Desert Dunes -->
+                <path d="M0,122 Q85,84 175,112 T400,104 L400,180 L0,180 Z" fill="url(#duneFar)" />
+
+                <!-- Mid Dunes -->
+                <path d="M0,136 Q115,102 225,130 T400,118 L400,180 L0,180 Z" fill="url(#duneNear)" />
+
+                <!-- Oasis Water Pool -->
+                <ellipse cx="205" cy="148" rx="92" ry="17" fill="url(#oasisWater)" opacity="0.92" />
+                <ellipse cx="205" cy="147" rx="64" ry="5" fill="#d9f3ea" opacity="0.28" />
+
+                <!-- Palm Trees Silhouette -->
+                <g id="palms" fill="#173b31">
+                    <path d="M120,145 Q116,120 124,96" stroke="#173b31" stroke-width="4" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M124,96 Q106,88 94,98 Q108,96 124,98 Z" />
+                    <path d="M124,96 Q114,76 102,78 Q114,84 124,96 Z" />
+                    <path d="M124,96 Q138,80 150,86 Q138,90 124,96 Z" />
+                    <path d="M124,96 Q142,96 150,108 Q138,102 124,96 Z" />
+
+                    <path d="M286,144 Q290,124 283,106" stroke="#173b31" stroke-width="3.2" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M283,106 Q268,99 260,108 Q272,106 283,108 Z" />
+                    <path d="M283,106 Q278,89 268,92 Q278,96 283,106 Z" />
+                    <path d="M283,106 Q296,92 306,99 Q296,101 283,106 Z" />
+                </g>
+            </svg>
+            <div class="hero-fade"></div>
+
+            <!-- Top Date Pills (Left: Hijri, Right: Gregorian) -->
+            <div class="top-dates">
+                <div class="glass-pill">
+                    <div class="pill-label" id="hijri-label">Hijriah</div>
+                    <div class="pill-value" id="hijri-date">-</div>
+                </div>
+                <div class="glass-pill text-right">
+                    <div class="pill-label" id="greg-label">Masehi</div>
+                    <div class="pill-value" id="greg-date">-</div>
+                </div>
             </div>
-            <div class="controls">
-                <button id="lang-toggle" class="icon-btn" title="Ganti Bahasa"></button>
-                <button id="theme-toggle" class="icon-btn" title="Ganti Tema">🌓</button>
-                <button id="about-toggle" class="icon-btn" title="Tentang SholatYuk" aria-label="About">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="16" x2="12" y2="12"></line>
-                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                    </svg>
-                </button>
-            </div>
-        </header>
+        </div>
 
         <!-- MAIN SCHEDULE VIEW -->
         <main id="main-view">
-            <div class="streak-bar">
-                <span id="today-date-label">Jadwal Salat Hari Ini</span>
-                <span class="method-pill">Kemenag RI</span>
+            <!-- Center Glass Hero Card -->
+            <div class="glass-hero-card">
+                <button class="location-pill" id="gps-btn" type="button" title="Deteksi Lokasi GPS">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span id="city-label">Samarinda</span>
+                </button>
+
+                <div class="next-prayer-head">
+                    <span class="up-next-label" id="up-next-label">Berikutnya</span>
+                    <span class="next-prayer-name" id="next-prayer-name">Dzuhur</span>
+                    <span class="next-prayer-time" id="next-prayer-time">--:--</span>
+                </div>
+
+                <div class="countdown-digits" id="live-countdown">00:00:00</div>
+
+                <div class="progress-row">
+                    <span id="prev-prayer-label">Subuh</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill" style="width: 50%;"></div>
+                    </div>
+                    <span id="next-prayer-label">Dzuhur</span>
+                </div>
             </div>
 
-            <ul class="schedule-list" id="schedule-list"></ul>
-
-            <button id="gps-btn" class="secondary-btn">📍 Deteksi Lokasi GPS</button>
-
-            <div class="test-box">
-                <small id="preview-label">Preview Pengingat Berikutnya:</small>
-                <div class="test-row">
-                    <button id="test-pre" class="mini-btn">Banner 10m</button>
-                    <button id="test-full" class="mini-btn primary">Layar Salat</button>
-                </div>
-                <div id="status-msg" style="font-size:11.5px;color:var(--accent);margin-top:6px;text-align:center;">
-                </div>
+            <!-- Prayer Times Section Header -->
+            <div class="section-header">
+                <span class="section-title" id="schedule-title">Jadwal Salat</span>
+                <span class="section-meta" id="method-meta">Kemenag RI • UTC+8</span>
             </div>
+
+            <!-- Prayer Times Glass List -->
+            <ul class="glass-list-box" id="schedule-list"></ul>
+
+            <!-- Preview Buttons Row -->
+            <div class="preview-row">
+                <button id="test-pre" class="action-btn secondary" type="button">Banner 10m</button>
+                <button id="test-full" class="action-btn primary" type="button">Layar Salat</button>
+            </div>
+            <div id="status-msg" class="status-msg"></div>
         </main>
 
         <!-- ABOUT VIEW -->
-        <section id="about-view" class="hidden">
-            <div class="about-card">
+        <section id="about-view" class="hidden about-section">
+            <div class="glass-hero-card about-card">
                 <div class="about-header">
                     <h2 id="about-title">Tentang SholatYuk</h2>
-                    <span class="version-badge">v0.1.7</span>
+                    <span class="version-badge">v0.2.0</span>
                 </div>
                 <p class="about-desc" id="about-desc"></p>
 
-                <div class="sister-apps-list" id="about-official-links" style="margin-bottom:14px;"></div>
+                <div class="links-list" id="about-official-links"></div>
 
                 <h3 class="about-subtitle" id="about-features-title">Fitur Utama</h3>
                 <ul class="about-features" id="about-features-list"></ul>
 
-                <h3 class="about-subtitle" id="about-apps-title" style="margin-top:14px;">Aplikasi Terkait</h3>
-                <div class="sister-apps-list" id="sister-apps-list"></div>
+                <h3 class="about-subtitle" id="about-apps-title">Aplikasi Terkait</h3>
+                <div class="links-list" id="sister-apps-list"></div>
+
+                <!-- Footer with Bismillah + GitHub Icon Link -->
+                <footer class="about-footer">
+                    <p class="bismillah-credit">In the name of الله, the Most Gracious, the Most Merciful</p>
+                    <a href="https://github.com/vvarl0cks" target="_blank" rel="noopener noreferrer"
+                        class="github-link-btn" title="GitHub @vvarl0cks" aria-label="GitHub @vvarl0cks">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+                        </svg>
+                    </a>
+                </footer>
             </div>
-
-            <button id="back-btn" class="secondary-btn" style="margin-top:12px;margin-bottom:0;">← Kembali ke
-                Jadwal</button>
-
-            <footer class="popup-footer">
-                <p class="bismillah-credit">In the name of الله, the Most Gracious, the Most Merciful</p>
-                <a href="https://github.com/vvarl0cks" target="_blank" rel="noopener noreferrer"
-                    class="github-bubble-link" title="GitHub @vvarl0cks" aria-label="GitHub vvarl0cks">
-                    <span class="bubble b1"></span>
-                    <span class="bubble b2"></span>
-                    <span class="bubble b3"></span>
-                    <span class="bubble b4"></span>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
-                    </svg>
-                </a>
-            </footer>
         </section>
+
+        <!-- FLOATING BOTTOM GLASS NAVIGATION BAR -->
+        <div class="bottom-nav-wrap">
+            <nav class="bottom-nav" aria-label="Bottom navigation">
+                <button class="nav-item active" id="tab-home" type="button">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 9.5V20h14V9.5" />
+                    </svg>
+                    <span id="nav-home-label">Jadwal</span>
+                </button>
+
+                <button class="nav-item" id="lang-toggle" type="button" title="Ganti Bahasa">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                    </svg>
+                    <span id="nav-lang-label">ID</span>
+                </button>
+
+                <button class="nav-item" id="theme-toggle" type="button" title="Ganti Tema">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                    </svg>
+                    <span id="nav-theme-label">Gelap</span>
+                </button>
+
+                <button class="nav-item" id="about-toggle" type="button" title="Tentang SholatYuk">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                    </svg>
+                    <span id="nav-about-label">Tentang</span>
+                </button>
+            </nav>
+        </div>
     </div>
+
     <script src="praytime.js"></script>
     <script src="popup.js"></script>
 </body>
