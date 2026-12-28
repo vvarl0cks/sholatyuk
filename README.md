@@ -14,15 +14,15 @@
 | Extension Side Panel (Oasis & Glass UI) | Twin Split-Card Prayer Overlay |
 | :---: | :---: |
 | ![SholatYuk Side Panel Preview](images/popup_preview.png) | ![SholatYuk Overlay Preview](images/overlay_preview.png) |
-| *Sticky Side Panel with dynamic desert oasis, Hijri/Gregorian dates, live countdown & breathable RGB location pill* | *Symmetrical Twin Split-Card layout with reflection poster & 7-minute timer* |
+| *Full edge-to-edge Side Panel with Hype4 Glassmorphism, dynamic desert oasis, Hijri/Gregorian dates, live countdown & breathable RGB outline* | *Symmetrical Twin Split-Card layout with reflection poster & 7-minute timer* |
 
 ---
 
 ## ✨ Key Features
 
-* **🪟 Sticky Side Panel Experience:** Opens as a persistent right-hand Side Panel (`sidePanel` API) so prayer times and live countdown stay visible alongside your active tabs without auto-closing.
-* **🏜️ Dynamic Desert Oasis Hero (Full Edge-to-Edge):** Smooth full-bleed desert oasis backdrop whose sky gradient, sun position, crescent moon, and stars dynamically adapt to the current prayer period (*Subuh, Dzuhur, Ashar, Maghrib, Isya*).
-* **🪟 Glassmorphism UI & Bilingual Support (`ID` / `EN`):** Calming Midnight Emerald Dark Mode & Warm Parchment Light Mode with glass cards, Hijriah/Masehi date pills, Islamicons-style crisp prayer icons, and a floating bottom navigation bar.
+* **🪟 Sticky Side Panel Experience (Full Edge-to-Edge):** Opens as a persistent right-hand Side Panel (`sidePanel` API) with a zero-margin, full edge-to-edge layout wrapped in a subtle **breathable RGB outline** (`panelRgbBreath`).
+* **🏜️ Dynamic Desert Oasis Hero:** Full-bleed desert oasis backdrop whose sky gradient, sun position, crescent moon, and stars dynamically adapt to the current prayer period (*Subuh, Dzuhur, Ashar, Maghrib, Isya*).
+* **🪟 Hype4 Glassmorphism UI & Ambient Glow Orbs:** Frosted glass cards (`blur: 5px`, `opacity: 0.7`) layered over soft ambient glow orbs, supporting both **Midnight Emerald Dark Mode** and **Warm Parchment Light Mode**, Hijriah/Masehi date pills, Islamicons-style crisp prayer icons, and a floating bottom navigation bar.
 * **📍 Smart GPS + Automatic IP Fallback:** Automatically detects your city and coordinates via device GPS—and gracefully falls back to IP-based location (`ipwho.is`) when PC location services are turned off, highlighted by a breathable RGB location pill.
 * **🕌 Offline Prayer Schedule Engine (`Kemenag RI`):** Computes daily prayer times (*Fajr, Dhuhr, Asr, Maghrib, Isha*) locally using astronomical formulas (`praytime.js`).
 * **🔔 Multi-Stage Pre-Adhan Alerts:**
@@ -40,8 +40,8 @@ sholatyuk/
 ├── manifest.json       # Manifest V3 configuration (Side Panel, Chromium & Firefox)
 ├── background.js       # Service worker for prayer schedule, Side Panel & snooze alarms
 ├── praytime.js         # Offline astronomical prayer time calculator (Kemenag RI)
-├── popup.html          # Side Panel / Popup UI (Oasis Hero, Schedule & About views)
-├── popup.css           # Glassmorphism Dark & Light themes + breathable RGB pill CSS
+├── popup.html          # Side Panel / Popup UI (Ambient Orbs, Oasis Hero, Schedule & About)
+├── popup.css           # Hype4 Glassmorphism, Full Edge-to-Edge & breathable RGB outline CSS
 ├── popup.js            # Controller, Hijri/Gregorian dates, live countdown & GPS/IP fallback
 ├── content.js          # In-page banner, Twin Split-Card overlay & dual-source Adhan engine
 ├── content.css         # Overlay layout, poster card & rotating RGB pill border styles
@@ -83,11 +83,13 @@ sholatyuk/
 
 ## 📜 Changelog
 
-### `[v0.2.0]` — Glassmorphism Side Panel, Dynamic Oasis Hero & Poster Fix
+### `[v0.2.0]` — Hype4 Glassmorphism, Full Edge-to-Edge Side Panel & RGB Breath Outline
 * **Added:** Sticky browser **Side Panel** integration (`sidePanel` permission & `setPanelBehavior`) so SholatYuk stays open alongside your tabs.
-* **Added:** Full edge-to-edge **Dynamic Desert Oasis** hero backdrop that shifts sky palette, sun position, crescent moon, and stars according to the current prayer time (*Subuh, Dzuhur, Ashar, Maghrib, Isya*).
-* **Added:** Glassmorphism UI redesign featuring Hijriah & Masehi date pills, live digital countdown (`HH:MM:SS`), prayer progress bar, Islamicons-style prayer icons, and a floating bottom navigation bar (**Jadwal / Bahasa / Tema / Tentang**).
-* **Added:** Breathable RGB border animation on the location pill with prompt text (`"Klik untuk deteksi lokasi kamu"`) before detection and automatic **IP-based location fallback (`ipwho.is`)** when PC GPS is disabled.
+* **Added:** **Hype4 Glassmorphism** design system (`--glass-blur: 5px`, `--glass-alpha: 0.7`, specular inset borders) layered over 3 ambient glow orbs (`.orb-1`, `.orb-2`, `.orb-3`) in both Dark and Light modes.
+* **Added:** **Full Edge-to-Edge** shell layout eliminating white/cream corner borders in Light Mode, wrapped with a thin **breathable RGB outline** (`@keyframes panelRgbBreath`) around the entire Side Panel viewport.
+* **Added:** Full-bleed **Dynamic Desert Oasis** hero backdrop that shifts sky palette, sun position, crescent moon, and stars according to the current prayer time (*Subuh, Dzuhur, Ashar, Maghrib, Isya*).
+* **Added:** Hijriah & Masehi date pills, live digital countdown (`HH:MM:SS`), prayer progress bar, Islamicons-style prayer icons, and a floating bottom navigation bar (**Jadwal / Bahasa / Tema / Tentang**).
+* **Added:** Breathable RGB border animation on the location pill (`@keyframes rgbBreath`) with prompt text (`"Klik untuk deteksi lokasi kamu"`) before detection and automatic **IP-based location fallback (`ipwho.is`)** when PC GPS is disabled.
 * **Added:** Small GitHub icon link to [@vvarl0cks](https://github.com/vvarl0cks) below the *Bismillah* footer inside the **About** view.
 * **Fixed:** Restored `"images/*"` wildcard in `manifest.json` (`web_accessible_resources`) and native `<img>` fallback loading in `content.js` so all reflection posters (`subuh.png`, `zuhur.png`, `ashar.png`, `maghrib.png`, `isya.jpg`) render reliably without CORS/CSP errors.
 * **Fixed:** Restored complete `TEXT` dictionary and template syntax in `content.js` to resolve `Receiving end does not exist` connection errors during preview triggers.

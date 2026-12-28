@@ -1,69 +1,199 @@
+/* popup.css — SholatYuk Side Panel / Popup (v0.2.0)
+
+Full Edge-to-Edge + Thin RGB Breath Outline + Hype4 Glassmorphism (blur: 5px, opacity: 0.7)
+*/
+
 :root {
-    --bg-base: #0c1f1b;
-    --bg-radial: radial-gradient(circle at 50% 0%, #1c4a3f 0%, #0b1b17 58%, #07120f 100%);
-    --glass-bg: rgba(18, 42, 36, 0.62);
-    --glass-bg-strong: rgba(15, 36, 31, 0.84);
-    --glass-border: rgba(212, 175, 97, 0.24);
-    --glass-border-subtle: rgba(255, 255, 255, 0.10);
-    --glass-highlight: linear-gradient(135deg, rgba(45, 138, 110, 0.36), rgba(18, 42, 36, 0.66));
+    /* Hype4 Glassmorphism Tokens */
+    --glass-blur: 5px;
+    --glass-alpha: 0.7;
+
+    /* Dark Mode Palette (Default) */
+    --bg-base: #071411;
+    --bg-radial: radial-gradient(circle at 50% 0%, #163d34 0%, #091a16 58%, #050f0d 100%);
+    --glass-rgb: 18, 42, 36;
+    --glass-strong-rgb: 12, 32, 27;
+    --glass-bg: rgba(var(--glass-rgb), var(--glass-alpha));
+    --glass-bg-strong: rgba(var(--glass-strong-rgb), 0.86);
+    --glass-border: rgba(212, 175, 97, 0.28);
+    --glass-border-subtle: rgba(255, 255, 255, 0.14);
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    --glass-highlight: linear-gradient(135deg, rgba(56, 194, 150, 0.28), rgba(18, 42, 36, 0.78));
     --text-primary: #f4f1ea;
     --text-muted: #9eb5ad;
     --accent: #38c296;
     --accent-gold: #e0b865;
     --nav-active-bg: rgba(56, 194, 150, 0.22);
-    --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.42);
+    --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.42);
 }
 
 body.light {
-    --bg-base: #f5f0e5;
-    --bg-radial: radial-gradient(circle at 50% 0%, #e7decb 0%, #f7f3ea 58%, #efe7d8 100%);
-    --glass-bg: rgba(255, 251, 243, 0.72);
-    --glass-bg-strong: rgba(255, 252, 246, 0.88);
-    --glass-border: rgba(30, 107, 82, 0.22);
+    /* Light Mode Palette (Warm Parchment) */
+    --bg-base: #efe8d8;
+    --bg-radial: radial-gradient(circle at 50% 0%, #e7decb 0%, #f5f0e5 58%, #ece3d1 100%);
+    --glass-rgb: 255, 255, 255;
+    --glass-strong-rgb: 255, 252, 246;
+    --glass-bg: rgba(var(--glass-rgb), var(--glass-alpha));
+    --glass-bg-strong: rgba(var(--glass-strong-rgb), 0.86);
+    --glass-border: rgba(255, 255, 255, 0.68);
     --glass-border-subtle: rgba(27, 42, 36, 0.08);
-    --glass-highlight: linear-gradient(135deg, rgba(30, 107, 82, 0.15), rgba(255, 251, 243, 0.88));
-    --text-primary: #1a2c25;
-    --text-muted: #5b6e67;
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+    --glass-highlight: linear-gradient(135deg, rgba(30, 107, 82, 0.16), rgba(255, 255, 255, 0.78));
+    --text-primary: #162620;
+    --text-muted: #4b6159;
     --accent: #1e6b52;
     --accent-gold: #b58425;
     --nav-active-bg: rgba(30, 107, 82, 0.14);
-    --shadow-card: 0 16px 36px rgba(27, 42, 36, 0.12);
+    --shadow-card: 0 12px 28px rgba(20, 48, 38, 0.12);
 }
 
     {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html,
 body {
     width: 100%;
+    min-width: 320px;
     min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     background: var(--bg-base);
     color: var(--text-primary);
     overflow-x: hidden;
+    transition: background 0.3s ease, color 0.25s ease;
 }
 
+/* Thin breathable RGB outline wrapping the whole Side Panel edge-to-edge */
+@keyframes panelRgbBreath {
+    0% {
+        box-shadow: inset 0 0 0 2px #38c296, inset 0 0 12px rgba(56, 194, 150, 0.32);
+    }
+
+    33% {
+        box-shadow: inset 0 0 0 2px #e0b865, inset 0 0 14px rgba(224, 184, 101, 0.35);
+    }
+
+    66% {
+        box-shadow: inset 0 0 0 2px #3b82f6, inset 0 0 14px rgba(59, 130, 246, 0.32);
+    }
+
+    100% {
+        box-shadow: inset 0 0 0 2px #38c296, inset 0 0 12px rgba(56, 194, 150, 0.32);
+    }
+}
+
+/* Full Edge-to-Edge Shell (Zero white/cream frame corners in Light Mode) */
 .popup-shell {
     width: 100%;
     min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
     display: flex;
     flex-direction: column;
     background: var(--bg-radial);
     position: relative;
+    overflow: hidden;
 }
 
-/* HERO OASIS BACKDROP (FULL EDGE-TO-EDGE) */
+.popup-shell::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    animation: panelRgbBreath 4.2s ease-in-out infinite;
+}
+
+/* Ambient Glow Orbs behind glass cards */
+.ambient-orb {
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(44px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orb-1 {
+    width: 220px;
+    height: 220px;
+    top: 150px;
+    left: -65px;
+    background: rgba(56, 194, 150, 0.38);
+}
+
+.orb-2 {
+    width: 210px;
+    height: 210px;
+    top: 320px;
+    right: -70px;
+    background: rgba(212, 175, 97, 0.38);
+}
+
+.orb-3 {
+    width: 200px;
+    height: 200px;
+    bottom: 40px;
+    left: 50px;
+    background: rgba(30, 107, 82, 0.30);
+}
+
+body.light .orb-1 {
+    background: rgba(56, 194, 150, 0.36);
+}
+
+body.light .orb-2 {
+    background: rgba(212, 175, 97, 0.40);
+}
+
+body.light .orb-3 {
+    background: rgba(30, 107, 82, 0.28);
+}
+
+/* Breathable RGB Border for Location Pill */
+@keyframes rgbBreath {
+    0% {
+        border-color: #38c296;
+        box-shadow: 0 0 10px rgba(56, 194, 150, 0.55), var(--glass-inset);
+    }
+
+    33% {
+        border-color: #e0b865;
+        box-shadow: 0 0 12px rgba(224, 184, 101, 0.65), var(--glass-inset);
+    }
+
+    66% {
+        border-color: #3b82f6;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.55), var(--glass-inset);
+    }
+
+    100% {
+        border-color: #38c296;
+        box-shadow: 0 0 10px rgba(56, 194, 150, 0.55), var(--glass-inset);
+    }
+}
+
+/* =========================================================================
+
+HERO OASIS BACKDROP (FULL EDGE-TO-EDGE)
+
+========================================================================= */
 .hero-bg {
     position: relative;
     width: 100%;
-    height: 176px;
+    height: 168px;
     margin: 0;
     padding: 0;
     overflow: hidden;
     flex-shrink: 0;
+    z-index: 1;
 }
 
 .hero-svg {
@@ -84,7 +214,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 54px;
+    height: 52px;
     background: linear-gradient(to bottom, transparent, var(--bg-base));
     pointer-events: none;
 }
@@ -95,20 +225,24 @@ body {
     left: 12px;
     right: 12px;
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
+    justify-content: space-between;
     gap: 8px;
-    z-index: 2;
+    z-index: 3;
 }
 
 .glass-pill {
-    background: var(--glass-bg-strong);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset), var(--shadow-card);
     border-radius: 14px;
     padding: 6px 11px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.text-right {
+    text-align: right;
 }
 
 .pill-label {
@@ -123,59 +257,37 @@ body {
     font-size: 11px;
     font-weight: 700;
     margin-top: 1px;
+    color: var(--text-primary);
 }
 
-.text-right {
-    text-align: right;
-}
+/* =========================================================================
 
-/* MAIN VIEW */
-#main-view {
+MAIN VIEW & GLASS HERO CARD
+
+========================================================================= */
+#main-view,
+.about-section {
+    position: relative;
+    z-index: 2;
     flex: 1;
-    display: flex;
-    flex-direction: column;
 }
 
 .glass-hero-card {
     position: relative;
-    margin: -44px 14px 0;
+    margin: -42px 14px 0;
     padding: 26px 16px 16px;
     border-radius: 22px;
     background: var(--glass-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--glass-border);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--glass-inset), var(--shadow-card);
     text-align: center;
-    z-index: 3;
-}
-
-/* Breathable RGB Location Pill */
-@keyframes rgbBreath {
-    0% {
-        border-color: #38c296;
-        box-shadow: 0 0 10px rgba(56, 194, 150, 0.55), 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
-
-    33% {
-        border-color: #e0b865;
-        box-shadow: 0 0 13px rgba(224, 184, 101, 0.65), 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
-
-    66% {
-        border-color: #3b82f6;
-        box-shadow: 0 0 13px rgba(59, 130, 246, 0.58), 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
-
-    100% {
-        border-color: #38c296;
-        box-shadow: 0 0 10px rgba(56, 194, 150, 0.55), 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
 }
 
 .location-pill {
     position: absolute;
-    top: -16px;
+    top: -15px;
     left: 50%;
     transform: translateX(-50%);
     display: inline-flex;
@@ -184,7 +296,8 @@ body {
     padding: 5px 14px;
     border-radius: 999px;
     background: var(--glass-bg-strong);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 2px solid #38c296;
     color: var(--accent-gold);
     font-size: 11.5px;
@@ -196,7 +309,7 @@ body {
 }
 
 .location-pill:hover {
-    transform: translateX(-50%) scale(1.04);
+    transform: translateX(-50%) scale(1.03);
 }
 
 .next-prayer-head {
@@ -208,9 +321,9 @@ body {
 }
 
 .up-next-label {
-    font-size: 12px;
-    color: var(--text-muted);
+    font-size: 11.5px;
     font-weight: 500;
+    color: var(--text-muted);
 }
 
 .next-prayer-name {
@@ -227,12 +340,12 @@ body {
 }
 
 .countdown-digits {
-    font-size: 34px;
+    font-size: 35px;
     font-weight: 800;
     letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
-    margin: 6px 0 10px;
-    line-height: 1;
+    line-height: 1.08;
+    margin: 6px 0 11px;
 }
 
 .progress-row {
@@ -248,7 +361,7 @@ body {
     flex: 1;
     height: 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.18);
     overflow: hidden;
 }
 
@@ -260,10 +373,14 @@ body.light .progress-track {
     height: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--accent), var(--accent-gold));
-    transition: width 0.4s ease;
+    transition: width 0.5s ease;
 }
 
-/* SECTION HEADER */
+/* =========================================================================
+
+PRAYER SCHEDULE LIST (GLASSMORPHISM)
+
+========================================================================= */
 .section-header {
     display: flex;
     align-items: center;
@@ -283,16 +400,16 @@ body.light .progress-track {
     color: var(--text-muted);
 }
 
-/* SCHEDULE LIST */
 .glass-list-box {
     list-style: none;
     margin: 0 14px;
     padding: 8px;
     border-radius: 20px;
     background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border-subtle);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset), var(--shadow-card);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -311,7 +428,7 @@ body.light .progress-track {
 .prayer-row.next {
     background: var(--glass-highlight);
     border-color: var(--glass-border);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--glass-inset), 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .prayer-left {
@@ -327,24 +444,25 @@ body.light .progress-track {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.12);
     border: 1px solid var(--glass-border-subtle);
     color: var(--accent-gold);
     flex-shrink: 0;
 }
 
 body.light .icon-box {
-    background: rgba(30, 107, 82, 0.07);
+    background: rgba(30, 107, 82, 0.08);
 }
 
 .prayer-row.next .icon-box {
-    background: rgba(56, 194, 150, 0.18);
+    background: rgba(56, 194, 150, 0.2);
     border-color: var(--accent);
 }
 
 .prayer-name {
     font-size: 13.5px;
     font-weight: 600;
+    line-height: 1.2;
 }
 
 .prayer-row.next .prayer-name {
@@ -355,6 +473,7 @@ body.light .icon-box {
     font-size: 10px;
     font-weight: 600;
     color: var(--accent-gold);
+    margin-top: 1px;
 }
 
 .prayer-right {
@@ -374,65 +493,74 @@ body.light .icon-box {
     font-weight: 800;
 }
 
-/* PREVIEW BUTTONS */
+/* =========================================================================
+
+ACTION BUTTONS & STATUS MESSAGE
+
+========================================================================= */
 .preview-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    padding: 10px 14px 0;
+    padding: 12px 14px 0;
 }
 
 .action-btn {
-    padding: 9px 10px;
+    padding: 10px 12px;
     border-radius: 14px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    border: 1px solid var(--glass-border-subtle);
-    transition: opacity 0.2s ease, transform 0.15s ease;
+    transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
 .action-btn:hover {
-    opacity: 0.92;
     transform: translateY(-1px);
 }
 
 .action-btn.secondary {
     background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset), var(--shadow-card);
     color: var(--text-primary);
 }
 
 .action-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #091c16;
-}
-
-body.light .action-btn.primary {
+    background: linear-gradient(135deg, rgba(30, 107, 82, 0.9), rgba(56, 194, 150, 0.78));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(30, 107, 82, 0.28);
     color: #f7f4ec;
 }
 
 .status-msg {
-    font-size: 11px;
+    min-height: 16px;
+    padding: 6px 16px 0;
+    font-size: 10.5px;
+    font-weight: 600;
     color: var(--accent-gold);
     text-align: center;
-    padding: 6px 14px 0;
-    min-height: 18px;
 }
 
-/* ABOUT VIEW */
+/* =========================================================================
+
+ABOUT VIEW
+
+========================================================================= */
 .hidden {
     display: none !important;
 }
 
 .about-section {
-    flex: 1;
-    padding-bottom: 4px;
+    padding: 0 0 8px;
 }
 
 .about-card {
     text-align: left;
-    padding: 18px;
+    padding: 20px 16px;
 }
 
 .about-header {
@@ -451,10 +579,11 @@ body.light .action-btn.primary {
 .version-badge {
     font-size: 10px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     background: var(--nav-active-bg);
     color: var(--accent-gold);
+    border: 1px solid var(--glass-border);
 }
 
 .about-desc {
@@ -468,7 +597,7 @@ body.light .action-btn.primary {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--accent-gold);
     margin: 12px 0 6px;
 }
@@ -493,30 +622,28 @@ body.light .action-btn.primary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 11px;
-    border-radius: 12px;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.05);
+    padding: 9px 12px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--glass-border-subtle);
+    text-decoration: none;
     color: var(--text-primary);
-    transition: border-color 0.2s ease;
-}
-
-body.light .sister-app-item {
-    background: rgba(30, 107, 82, 0.05);
+    transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
 .sister-app-item:hover {
     border-color: var(--accent);
+    transform: translateY(-1px);
 }
 
 .sister-app-info {
     display: flex;
     flex-direction: column;
+    gap: 1px;
 }
 
 .sister-app-name {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -526,9 +653,9 @@ body.light .sister-app-item {
 }
 
 .sister-app-arrow {
-    color: var(--accent-gold);
     font-size: 13px;
     font-weight: 700;
+    color: var(--accent-gold);
 }
 
 .about-footer {
@@ -539,51 +666,58 @@ body.light .sister-app-item {
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    text-align: center;
 }
 
 .bismillah-credit {
-    font-size: 10.5px;
+    font-size: 10px;
     font-style: italic;
     color: var(--text-muted);
+    text-align: center;
 }
 
 .github-link-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
     color: var(--text-primary);
+    text-decoration: none;
     transition: all 0.2s ease;
 }
 
 .github-link-btn:hover {
     color: var(--accent-gold);
-    border-color: var(--accent-gold);
+    border-color: var(--accent);
     transform: translateY(-1px);
 }
 
-/* FLOATING BOTTOM GLASS NAV */
+/* =========================================================================
+
+FLOATING BOTTOM GLASS NAVIGATION BAR
+
+========================================================================= */
 .bottom-nav-wrap {
-    margin-top: auto;
     padding: 12px 14px 14px;
+    margin-top: auto;
+    position: relative;
+    z-index: 3;
 }
 
 .bottom-nav {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
-    padding: 6px;
+    padding: 5px;
     border-radius: 999px;
     background: var(--glass-bg-strong);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--glass-border);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--glass-inset), var(--shadow-card);
 }
 
 .nav-item {
@@ -592,7 +726,7 @@ body.light .sister-app-item {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 7px 4px;
+    padding: 6px 4px;
     border-radius: 999px;
     border: none;
     background: transparent;
